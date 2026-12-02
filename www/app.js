@@ -35,7 +35,7 @@ window.__main = function() {
     return;
   }
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  let ONLINE = /* @__PURE__ */ new Set(), LAST = {}, READ = {};
+  let PROF = {}, FT = "amis", LINK = "", ONLINE = /* @__PURE__ */ new Set(), LAST = {}, READ = {};
   try {
     READ = JSON.parse(localStorage.getItem("hx_read") || "{}");
   } catch (e) {
@@ -47,6 +47,51 @@ window.__main = function() {
       $("#auth").hidden = false;
     }
   }, 3e3);
+  const LANGS = ["fr", "en", "es", "pt", "ar", "sw"], DICT = {}, INV = { fr: "Salut ! Rejoins-moi sur Hexa, le r\xE9seau social qui connecte le monde entier \u{1F30D} T\xE9l\xE9charge l'application ici : ", en: "Hi! Join me on Hexa, the social network that connects the whole world \u{1F30D} Download the app here: ", es: "\xA1Hola! \xDAnete a m\xED en Hexa, la red social que conecta al mundo entero \u{1F30D} Descarga la app aqu\xED: ", pt: "Oi! Junte-se a mim no Hexa, a rede social que conecta o mundo inteiro \u{1F30D} Baixe o app aqui: ", ar: "\u0645\u0631\u062D\u0628\u064B\u0627! \u0627\u0646\u0636\u0645 \u0625\u0644\u064A\u0651 \u0639\u0644\u0649 Hexa\u060C \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A\u0629 \u0627\u0644\u062A\u064A \u062A\u0631\u0628\u0637 \u0627\u0644\u0639\u0627\u0644\u0645 \u0628\u0623\u0633\u0631\u0647 \u{1F30D} \u062D\u0645\u0651\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0646 \u0647\u0646\u0627: ", sw: "Habari! Jiunge nami kwenye Hexa, mtandao wa kijamii unaounganisha dunia nzima \u{1F30D} Pakua programu hapa: " };
+  [["Actualit\xE9s", "News", "Noticias", "Not\xEDcias", "\u0627\u0644\u0623\u062E\u0628\u0627\u0631", "Habari"], ["Fil", "Feed", "Inicio", "In\xEDcio", "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", "Mwanzo"], ["Vid\xE9os", "Videos", "V\xEDdeos", "V\xEDdeos", "\u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A", "Video"], ["Messages", "Messages", "Mensajes", "Mensagens", "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", "Ujumbe"], ["Moi", "Me", "Yo", "Eu", "\u0623\u0646\u0627", "Mimi"], ["D\xE9connexion", "Log out", "Cerrar sesi\xF3n", "Sair", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C", "Toka"], ["Connectez-vous au monde entier", "Connect with the whole world", "Con\xE9ctate con todo el mundo", "Conecte-se com o mundo inteiro", "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0639\u0627\u0644\u0645 \u0628\u0623\u0633\u0631\u0647", "Ungana na dunia nzima"], ["Se connecter", "Log in", "Iniciar sesi\xF3n", "Entrar", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "Ingia"], ["Cr\xE9er mon compte", "Create my account", "Crear mi cuenta", "Criar minha conta", "\u0625\u0646\u0634\u0627\u0621 \u062D\u0633\u0627\u0628\u064A", "Fungua akaunti yangu"], ["Pas de compte ? Cr\xE9er mon compte", "No account? Create one", "\xBFSin cuenta? Crea una", "Sem conta? Crie uma", "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u062D\u0633\u0627\u0628\u061F \u0623\u0646\u0634\u0626 \u062D\u0633\u0627\u0628\u064B\u0627", "Huna akaunti? Fungua moja"], ["J'ai d\xE9j\xE0 un compte", "I already have an account", "Ya tengo una cuenta", "J\xE1 tenho uma conta", "\u0644\u062F\u064A \u062D\u0633\u0627\u0628 \u0628\u0627\u0644\u0641\u0639\u0644", "Nina akaunti tayari"], ["Mot de passe oubli\xE9 ?", "Forgot password?", "\xBFOlvidaste tu contrase\xF1a?", "Esqueceu a senha?", "\u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u061F", "Umesahau nenosiri?"], ["E-mail *", "Email *", "Correo electr\xF3nico *", "E-mail *", "\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A *", "Barua pepe *"], ["Mot de passe * (8 caract\xE8res min.)", "Password * (min. 8 characters)", "Contrase\xF1a * (m\xEDn. 8 caracteres)", "Senha * (m\xEDn. 8 caracteres)", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 * (8 \u0623\u062D\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644)", "Nenosiri * (angalau herufi 8)"], ["Pr\xE9nom *", "First name *", "Nombre *", "Nome *", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 *", "Jina la kwanza *"], ["Nom *", "Last name *", "Apellido *", "Sobrenome *", "\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629 *", "Jina la ukoo *"], ["Post-nom", "Middle name", "Segundo apellido", "Nome do meio", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0633\u0637", "Jina la kati"], ["Sexe", "Gender", "Sexo", "Sexo", "\u0627\u0644\u062C\u0646\u0633", "Jinsia"], ["Masculin", "Male", "Masculino", "Masculino", "\u0630\u0643\u0631", "Mwanaume"], ["F\xE9minin", "Female", "Femenino", "Feminino", "\u0623\u0646\u062B\u0649", "Mwanamke"], ["Autre", "Other", "Otro", "Outro", "\u0622\u062E\u0631", "Nyingine"], ["Naissance *", "Birth date *", "Nacimiento *", "Nascimento *", "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u064A\u0644\u0627\u062F *", "Kuzaliwa *"], ["Nationalit\xE9", "Nationality", "Nacionalidad", "Nacionalidade", "\u0627\u0644\u062C\u0646\u0633\u064A\u0629", "Utaifa"], ["Pays de r\xE9sidence *", "Country of residence *", "Pa\xEDs de residencia *", "Pa\xEDs de resid\xEAncia *", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629 *", "Nchi unayoishi *"], ["Province / r\xE9gion", "Province / region", "Provincia / regi\xF3n", "Prov\xEDncia / regi\xE3o", "\u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629 / \u0627\u0644\u0645\u0646\u0637\u0642\u0629", "Mkoa / kanda"], ["Ville *", "City *", "Ciudad *", "Cidade *", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 *", "Mji *"], ["T\xE9l\xE9phone *", "Phone *", "Tel\xE9fono *", "Telefone *", "\u0627\u0644\u0647\u0627\u062A\u0641 *", "Simu *"], ["Adresse", "Address", "Direcci\xF3n", "Endere\xE7o", "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", "Anwani"], ["\u{1F4F7} Photo de profil", "\u{1F4F7} Profile photo", "\u{1F4F7} Foto de perfil", "\u{1F4F7} Foto de perfil", "\u{1F4F7} \u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "\u{1F4F7} Picha ya wasifu"], ["Quoi de neuf ?", "What's new?", "\xBFQu\xE9 hay de nuevo?", "O que h\xE1 de novo?", "\u0645\u0627 \u0627\u0644\u062C\u062F\u064A\u062F\u061F", "Habari gani?"], ["Activit\xE9\u2026", "Activity\u2026", "Actividad\u2026", "Atividade\u2026", "\u0627\u0644\u0646\u0634\u0627\u0637\u2026", "Shughuli\u2026"], ["\u{1F60A} Heureux", "\u{1F60A} Happy", "\u{1F60A} Feliz", "\u{1F60A} Feliz", "\u{1F60A} \u0633\u0639\u064A\u062F", "\u{1F60A} Furaha"], ["\u{1F3B5} J'\xE9coute", "\u{1F3B5} Listening", "\u{1F3B5} Escuchando", "\u{1F3B5} Ouvindo", "\u{1F3B5} \u0623\u0633\u062A\u0645\u0639", "\u{1F3B5} Nasikiliza"], ["\u{1F37D}\uFE0F Je mange", "\u{1F37D}\uFE0F Eating", "\u{1F37D}\uFE0F Comiendo", "\u{1F37D}\uFE0F Comendo", "\u{1F37D}\uFE0F \u0622\u0643\u0644", "\u{1F37D}\uFE0F Nakula"], ["\u2708\uFE0F Je voyage", "\u2708\uFE0F Traveling", "\u2708\uFE0F Viajando", "\u2708\uFE0F Viajando", "\u2708\uFE0F \u0623\u0633\u0627\u0641\u0631", "\u2708\uFE0F Nasafiri"], ["\u{1F4DA} J'\xE9tudie", "\u{1F4DA} Studying", "\u{1F4DA} Estudiando", "\u{1F4DA} Estudando", "\u{1F4DA} \u0623\u062F\u0631\u0633", "\u{1F4DA} Nasoma"], ["\u{1F4BC} Je travaille", "\u{1F4BC} Working", "\u{1F4BC} Trabajando", "\u{1F4BC} Trabalhando", "\u{1F4BC} \u0623\u0639\u0645\u0644", "\u{1F4BC} Nafanya kazi"], ["Publier", "Post", "Publicar", "Publicar", "\u0646\u0634\u0631", "Chapisha"], ["\u{1F3A4} Vocal", "\u{1F3A4} Voice", "\u{1F3A4} Voz", "\u{1F3A4} Voz", "\u{1F3A4} \u0635\u0648\u062A", "\u{1F3A4} Sauti"], ["\u{1F3AC} Courtes vid\xE9os", "\u{1F3AC} Short videos", "\u{1F3AC} V\xEDdeos cortos", "\u{1F3AC} V\xEDdeos curtos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u0642\u0635\u064A\u0631\u0629", "\u{1F3AC} Video fupi"], ["L\xE9gende (facultatif)", "Caption (optional)", "Descripci\xF3n (opcional)", "Legenda (opcional)", "\u0648\u0635\u0641 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)", "Maelezo (hiari)"], ["\uFF0B Publier une vid\xE9o (60 s, 25 Mo max)", "\uFF0B Post a video (60 s, 25 MB max)", "\uFF0B Publicar un v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B Publicar um v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B \u0627\u0646\u0634\u0631 \u0641\u064A\u062F\u064A\u0648 (60 \u062B\u0627\u0646\u064A\u0629\u060C 25 \u0645\u064A\u063A\u0627\u0628\u0627\u064A\u062A)", "\uFF0B Chapisha video (sekunde 60, MB 25)"], ["\u{1F4AC} Messages", "\u{1F4AC} Messages", "\u{1F4AC} Mensajes", "\u{1F4AC} Mensagens", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644", "\u{1F4AC} Ujumbe"], ["Rechercher un ami\u2026", "Search for a friend\u2026", "Buscar un amigo\u2026", "Procurar um amigo\u2026", "\u0627\u0628\u062D\u062B \u0639\u0646 \u0635\u062F\u064A\u0642\u2026", "Tafuta rafiki\u2026"], ["Message priv\xE9\u2026", "Private message\u2026", "Mensaje privado\u2026", "Mensagem privada\u2026", "\u0631\u0633\u0627\u0644\u0629 \u062E\u0627\u0635\u0629\u2026", "Ujumbe wa faragha\u2026"], ["Envoyer", "Send", "Enviar", "Enviar", "\u0625\u0631\u0633\u0627\u0644", "Tuma"], ["Rechercher par nom, ville ou pays\u2026", "Search by name, city or country\u2026", "Buscar por nombre, ciudad o pa\xEDs\u2026", "Pesquisar por nome, cidade ou pa\xEDs\u2026", "\u0627\u0628\u062D\u062B \u0628\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0623\u0648 \u0627\u0644\u0628\u0644\u062F\u2026", "Tafuta kwa jina, mji au nchi\u2026"], ["\u270F\uFE0F Modifier mon profil", "\u270F\uFE0F Edit my profile", "\u270F\uFE0F Editar mi perfil", "\u270F\uFE0F Editar meu perfil", "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0645\u0644\u0641\u064A", "\u270F\uFE0F Hariri wasifu wangu"], ["Photo de profil", "Profile photo", "Foto de perfil", "Foto de perfil", "\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "Picha ya wasifu"], ["\xC0 propos de moi", "About me", "Sobre m\xED", "Sobre mim", "\u0646\u0628\u0630\u0629 \u0639\u0646\u064A", "Kunihusu"], ["Pays de r\xE9sidence", "Country of residence", "Pa\xEDs de residencia", "Pa\xEDs de resid\xEAncia", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629", "Nchi ninayoishi"], ["Ville", "City", "Ciudad", "Cidade", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629", "Mji"], ["Pays d'origine", "Country of origin", "Pa\xEDs de origen", "Pa\xEDs de origem", "\u0628\u0644\u062F \u0627\u0644\u0623\u0635\u0644", "Nchi ya asili"], ["Province d'origine", "Province of origin", "Provincia de origen", "Prov\xEDncia de origem", "\u0645\u0642\u0627\u0637\u0639\u0629 \u0627\u0644\u0623\u0635\u0644", "Mkoa wa asili"], ["Profession", "Occupation", "Profesi\xF3n", "Profiss\xE3o", "\u0627\u0644\u0645\u0647\u0646\u0629", "Taaluma"], ["Employeur", "Employer", "Empleador", "Empregador", "\u062C\u0647\u0629 \u0627\u0644\u0639\u0645\u0644", "Mwajiri"], ["\xC9tudes", "Education", "Estudios", "Estudos", "\u0627\u0644\u062F\u0631\u0627\u0633\u0629", "Masomo"], ["Situation", "Relationship", "Situaci\xF3n", "Situa\xE7\xE3o", "\u0627\u0644\u062D\u0627\u0644\u0629", "Hali"], ["C\xE9libataire", "Single", "Soltero/a", "Solteiro(a)", "\u0623\u0639\u0632\u0628", "Sijaoa"], ["En couple", "In a relationship", "En pareja", "Em um relacionamento", "\u0641\u064A \u0639\u0644\u0627\u0642\u0629", "Katika uhusiano"], ["Mari\xE9(e)", "Married", "Casado/a", "Casado(a)", "\u0645\u062A\u0632\u0648\u062C", "Nimeoa/Nimeolewa"], ["Divorc\xE9(e)", "Divorced", "Divorciado/a", "Divorciado(a)", "\u0645\u0637\u0644\u0642", "Nimeachana"], ["Veuf / veuve", "Widowed", "Viudo/a", "Vi\xFAvo(a)", "\u0623\u0631\u0645\u0644", "Mjane / mgane"], ["Langues", "Languages", "Idiomas", "Idiomas", "\u0627\u0644\u0644\u063A\u0627\u062A", "Lugha"], ["Centres d'int\xE9r\xEAt", "Interests", "Intereses", "Interesses", "\u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645\u0627\u062A", "Mapendeleo"], ["Site web", "Website", "Sitio web", "Site", "\u0645\u0648\u0642\u0639 \u0648\u064A\u0628", "Tovuti"], ["Enregistrer mon profil", "Save my profile", "Guardar mi perfil", "Salvar meu perfil", "\u062D\u0641\u0638 \u0645\u0644\u0641\u064A", "Hifadhi wasifu wangu"], ["\u{1F514} Notifications", "\u{1F514} Notifications", "\u{1F514} Notificaciones", "\u{1F514} Notifica\xE7\xF5es", "\u{1F514} \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A", "\u{1F514} Arifa"], ["\u{1F514} Activer les notifications du t\xE9l\xE9phone", "\u{1F514} Enable phone notifications", "\u{1F514} Activar notificaciones del tel\xE9fono", "\u{1F514} Ativar notifica\xE7\xF5es do telefone", "\u{1F514} \u062A\u0641\u0639\u064A\u0644 \u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0627\u0644\u0647\u0627\u062A\u0641", "\u{1F514} Washa arifa za simu"], ["\u{1F4AC} Messages priv\xE9s", "\u{1F4AC} Private messages", "\u{1F4AC} Mensajes privados", "\u{1F4AC} Mensagens privadas", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u062E\u0627\u0635\u0629", "\u{1F4AC} Ujumbe wa faragha"], ["\u{1F465} Invitations d'amis", "\u{1F465} Friend invitations", "\u{1F465} Invitaciones de amistad", "\u{1F465} Convites de amizade", "\u{1F465} \u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0635\u062F\u0627\u0642\u0629", "\u{1F465} Mialiko ya urafiki"], ["\u{1F49C} Commentaires et j'aime", "\u{1F49C} Comments and likes", "\u{1F49C} Comentarios y me gusta", "\u{1F49C} Coment\xE1rios e curtidas", "\u{1F49C} \u0627\u0644\u062A\u0639\u0644\u064A\u0642\u0627\u062A \u0648\u0627\u0644\u0625\u0639\u062C\u0627\u0628\u0627\u062A", "\u{1F49C} Maoni na vipendwa"], ["\u{1F382} Anniversaires", "\u{1F382} Birthdays", "\u{1F382} Cumplea\xF1os", "\u{1F382} Anivers\xE1rios", "\u{1F382} \u0623\u0639\u064A\u0627\u062F \u0627\u0644\u0645\u064A\u0644\u0627\u062F", "\u{1F382} Siku za kuzaliwa"], ["\u{1F3AC} Nouvelles vid\xE9os", "\u{1F3AC} New videos", "\u{1F3AC} Nuevos v\xEDdeos", "\u{1F3AC} Novos v\xEDdeos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u062C\u062F\u064A\u062F\u0629", "\u{1F3AC} Video mpya"], ["\u{1F310} Langue", "\u{1F310} Language", "\u{1F310} Idioma", "\u{1F310} Idioma", "\u{1F310} \u0627\u0644\u0644\u063A\u0629", "\u{1F310} Lugha"], ["\u{1F465} Mes amis et invitations", "\u{1F465} My friends and invitations", "\u{1F465} Mis amigos e invitaciones", "\u{1F465} Meus amigos e convites", "\u{1F465} \u0623\u0635\u062F\u0642\u0627\u0626\u064A \u0648\u062F\u0639\u0648\u0627\u062A\u064A", "\u{1F465} Marafiki na mialiko yangu"], ["\u{1F465} Amis", "\u{1F465} Friends", "\u{1F465} Amigos", "\u{1F465} Amigos", "\u{1F465} \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "\u{1F465} Marafiki"], ["Amis", "Friends", "Amigos", "Amigos", "\u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "Marafiki"], ["Re\xE7ues", "Received", "Recibidas", "Recebidos", "\u0627\u0644\u0648\u0627\u0631\u062F\u0629", "Zilizopokelewa"], ["Envoy\xE9es", "Sent", "Enviadas", "Enviados", "\u0627\u0644\u0645\u0631\u0633\u0644\u0629", "Zilizotumwa"], ["D\xE9couvrir", "Discover", "Descubrir", "Descobrir", "\u0627\u0643\u062A\u0634\u0641", "Gundua"], ["Inviter", "Invite", "Invitar", "Convidar", "\u062F\u0639\u0648\u0629", "Alika"], ["Accepter", "Accept", "Aceptar", "Aceitar", "\u0642\u0628\u0648\u0644", "Kubali"], ["Refuser", "Decline", "Rechazar", "Recusar", "\u0631\u0641\u0636", "Kataa"], ["Retirer", "Remove", "Quitar", "Remover", "\u0625\u0632\u0627\u0644\u0629", "Ondoa"], ["R\xE9inviter", "Invite again", "Invitar de nuevo", "Convidar de novo", "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062F\u0639\u0648\u0629", "Alika tena"], ["\u{1F44B} Vous invite", "\u{1F44B} Invites you", "\u{1F44B} Te invita", "\u{1F44B} Convida voc\xEA", "\u{1F44B} \u064A\u062F\u0639\u0648\u0643", "\u{1F44B} Anakualika"], ["\u23F3 En attente de confirmation", "\u23F3 Awaiting confirmation", "\u23F3 Pendiente de confirmaci\xF3n", "\u23F3 Aguardando confirma\xE7\xE3o", "\u23F3 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Inasubiri uthibitisho"], ["\u23F3 Invitation en attente de confirmation", "\u23F3 Invitation awaiting confirmation", "\u23F3 Invitaci\xF3n pendiente de confirmaci\xF3n", "\u23F3 Convite aguardando confirma\xE7\xE3o", "\u23F3 \u0627\u0644\u062F\u0639\u0648\u0629 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Mwaliko unasubiri uthibitisho"], ["\u2705 Invitation accept\xE9e", "\u2705 Invitation accepted", "\u2705 Invitaci\xF3n aceptada", "\u2705 Convite aceito", "\u2705 \u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u062F\u0639\u0648\u0629", "\u2705 Mwaliko umekubaliwa"], ["\u274C Invitation refus\xE9e", "\u274C Invitation declined", "\u274C Invitaci\xF3n rechazada", "\u274C Convite recusado", "\u274C \u062A\u0645 \u0631\u0641\u0636 \u0627\u0644\u062F\u0639\u0648\u0629", "\u274C Mwaliko umekataliwa"], ["Aucun ami pour le moment. Invitez des membres dans \xAB D\xE9couvrir \xBB.", "No friends yet. Invite members in \u201CDiscover\u201D.", "A\xFAn no tienes amigos. Invita a miembros en \xABDescubrir\xBB.", "Ainda n\xE3o tem amigos. Convide membros em \xABDescobrir\xBB.", "\u0644\u0627 \u0623\u0635\u062F\u0642\u0627\u0621 \u0628\u0639\u062F. \u0627\u062F\u0639\u064F \u0623\u0639\u0636\u0627\u0621 \u0645\u0646 \xAB\u0627\u0643\u062A\u0634\u0641\xBB.", "Bado huna marafiki. Waalike wanachama kupitia \xABGundua\xBB."], ["Aucune invitation re\xE7ue.", "No invitations received.", "Ninguna invitaci\xF3n recibida.", "Nenhum convite recebido.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0648\u0627\u0631\u062F\u0629.", "Hakuna mialiko iliyopokelewa."], ["Aucune invitation envoy\xE9e.", "No invitations sent.", "Ninguna invitaci\xF3n enviada.", "Nenhum convite enviado.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0645\u0631\u0633\u0644\u0629.", "Hakuna mialiko iliyotumwa."], ["Aucun membre \xE0 inviter pour le moment.", "No members to invite yet.", "No hay miembros para invitar por ahora.", "Nenhum membro para convidar por enquanto.", "\u0644\u0627 \u064A\u0648\u062C\u062F \u0623\u0639\u0636\u0627\u0621 \u0644\u062F\u0639\u0648\u062A\u0647\u0645 \u062D\u0627\u0644\u064A\u064B\u0627.", "Hakuna wanachama wa kualika kwa sasa."], ["\u{1F4F2} Inviter mes contacts", "\u{1F4F2} Invite my contacts", "\u{1F4F2} Invitar a mis contactos", "\u{1F4F2} Convidar meus contatos", "\u{1F4F2} \u0627\u062F\u0639\u064F \u062C\u0647\u0627\u062A \u0627\u062A\u0635\u0627\u0644\u064A", "\u{1F4F2} Alika wasiliani wangu"], ["Envoyez une invitation avec le lien de l'application par SMS, WhatsApp\u2026", "Send an invitation with the app link by SMS, WhatsApp\u2026", "Env\xEDa una invitaci\xF3n con el enlace de la app por SMS, WhatsApp\u2026", "Envie um convite com o link do app por SMS, WhatsApp\u2026", "\u0623\u0631\u0633\u0644 \u062F\u0639\u0648\u0629 \u0645\u0639 \u0631\u0627\u0628\u0637 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0628\u0631 SMS \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628\u2026", "Tuma mwaliko wenye kiungo cha programu kwa SMS, WhatsApp\u2026"], ["Votre premier message enverra aussi une invitation d'ami (3 messages maximum avant acceptation).", "Your first message will also send a friend invitation (3 messages max before acceptance).", "Tu primer mensaje enviar\xE1 tambi\xE9n una invitaci\xF3n de amistad (m\xE1x. 3 mensajes antes de aceptar).", "Sua primeira mensagem enviar\xE1 tamb\xE9m um convite de amizade (m\xE1x. 3 mensagens antes da aceita\xE7\xE3o).", "\u0633\u062A\u064F\u0631\u0633\u0644 \u0631\u0633\u0627\u0644\u062A\u0643 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0639\u0648\u0629 \u0635\u062F\u0627\u0642\u0629 \u0623\u064A\u0636\u064B\u0627 (3 \u0631\u0633\u0627\u0626\u0644 \u0643\u062D\u062F \u0623\u0642\u0635\u0649 \u0642\u0628\u0644 \u0627\u0644\u0642\u0628\u0648\u0644).", "Ujumbe wako wa kwanza utatuma pia mwaliko wa urafiki (ujumbe 3 tu kabla ya kukubaliwa)."], ["\u{1F44B} Cette personne vous invite.", "\u{1F44B} This person invited you.", "\u{1F44B} Esta persona te invita.", "\u{1F44B} Esta pessoa convidou voc\xEA.", "\u{1F44B} \u0647\u0630\u0627 \u0627\u0644\u0634\u062E\u0635 \u064A\u062F\u0639\u0648\u0643.", "\u{1F44B} Mtu huyu amekualika."], ["\u{1F7E2} En ligne", "\u{1F7E2} Online", "\u{1F7E2} En l\xEDnea", "\u{1F7E2} Online", "\u{1F7E2} \u0645\u062A\u0635\u0644", "\u{1F7E2} Yupo mtandaoni"], ["Hors ligne", "Offline", "Desconectado", "Offline", "\u063A\u064A\u0631 \u0645\u062A\u0635\u0644", "Hayupo mtandaoni"], ["Dites bonjour \u{1F44B}", "Say hello \u{1F44B}", "Saluda \u{1F44B}", "Diga ol\xE1 \u{1F44B}", "\u0642\u0644 \u0645\u0631\u062D\u0628\u064B\u0627 \u{1F44B}", "Sema habari \u{1F44B}"], ["\u{1F3A4} Message vocal", "\u{1F3A4} Voice message", "\u{1F3A4} Mensaje de voz", "\u{1F3A4} Mensagem de voz", "\u{1F3A4} \u0631\u0633\u0627\u0644\u0629 \u0635\u0648\u062A\u064A\u0629", "\u{1F3A4} Ujumbe wa sauti"], ["Vous :", "You:", "T\xFA:", "Voc\xEA:", "\u0623\u0646\u062A:", "Wewe:"], ["Souhaiter \u{1F389}", "Wish \u{1F389}", "Felicitar \u{1F389}", "Parabenizar \u{1F389}", "\u062A\u0647\u0646\u0626\u0629 \u{1F389}", "Tuma pongezi \u{1F389}"], ["Monde", "World", "Mundo", "Mundo", "\u0627\u0644\u0639\u0627\u0644\u0645", "Dunia"], ["Afrique", "Africa", "\xC1frica", "\xC1frica", "\u0623\u0641\u0631\u064A\u0642\u064A\u0627", "Afrika"], ["Europe", "Europe", "Europa", "Europa", "\u0623\u0648\u0631\u0648\u0628\u0627", "Ulaya"], ["Am\xE9riques", "Americas", "Am\xE9rica", "Am\xE9ricas", "\u0627\u0644\u0623\u0645\u0631\u064A\u0643\u062A\u0627\u0646", "Amerika"], ["Asie-Pacifique", "Asia-Pacific", "Asia-Pac\xEDfico", "\xC1sia-Pac\xEDfico", "\u0622\u0633\u064A\u0627 \u0648\u0627\u0644\u0645\u062D\u064A\u0637 \u0627\u0644\u0647\u0627\u062F\u0626", "Asia-Pasifiki"], ["Moyen-Orient", "Middle East", "Oriente Medio", "Oriente M\xE9dio", "\u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u0623\u0648\u0633\u0637", "Mashariki ya Kati"], ["Lire l'article", "Read article", "Leer art\xEDculo", "Ler artigo", "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0642\u0627\u0644", "Soma makala"], ["\u2197 Partager", "\u2197 Share", "\u2197 Compartir", "\u2197 Compartilhar", "\u2197 \u0645\u0634\u0627\u0631\u0643\u0629", "\u2197 Shiriki"], ["Chargement\u2026", "Loading\u2026", "Cargando\u2026", "Carregando\u2026", "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026", "Inapakia\u2026"]].forEach((r) => {
+    for (let i = 1; i < 6; i++) (DICT[LANGS[i]] = DICT[LANGS[i]] || {})[r[0]] = r[i];
+  });
+  [["Actualités indisponibles.","News unavailable.","Noticias no disponibles.","Notícias indisponíveis.","الأخبار غير متاحة.","Habari hazipatikani."],["Aucune publication. Soyez le premier !","No posts yet. Be the first!","Aún no hay publicaciones. ¡Sé el primero!","Nenhuma publicação ainda. Seja o primeiro!","لا منشورات بعد. كن الأول!","Hakuna machapisho bado. Kuwa wa kwanza!"],["Aucune vidéo pour le moment.","No videos yet.","Aún no hay vídeos.","Nenhum vídeo ainda.","لا فيديوهات بعد.","Hakuna video bado."],["Réseaux : Facebook","Networks: Facebook","Redes: Facebook","Redes: Facebook","الشبكات: فيسبوك","Mitandao: Facebook"],["WhatsApp (numéro avec indicatif)","WhatsApp (number with country code)","WhatsApp (número con prefijo)","WhatsApp (número com código do país)","واتساب (الرقم مع رمز الدولة)","WhatsApp (namba na msimbo wa nchi)"],["Français, Lingala…","French, Lingala…","Francés, Lingala…","Francês, Lingala…","الفرنسية، اللينغالا…","Kifaransa, Kilingala…"],["Musique, football…","Music, football…","Música, fútbol…","Música, futebol…","الموسيقى، كرة القدم…","Muziki, mpira…"],["lien ou nom d'utilisateur","link or username","enlace o nombre de usuario","link ou nome de usuário","رابط أو اسم مستخدم","kiungo au jina la mtumiaji"]].forEach((r) => {
+    for (let i = 1; i < 6; i++) DICT[LANGS[i]][r[0]] = r[i];
+  });
+  let LANG = localStorage.getItem("hx_lang") || (navigator.language || "fr").slice(0, 2);
+  if (!LANGS.includes(LANG)) LANG = "fr";
+  let D = DICT[LANG] || {};
+  const T = (x) => LANG != "fr" && D[x] || x;
+  function trNode(n) {
+    if (n.nodeType == 3) {
+      const p = n.parentNode && n.parentNode.nodeName;
+      if (p == "SCRIPT" || p == "STYLE") return;
+      if (n.__o === void 0) n.__o = n.nodeValue;
+      const t = n.__o.trim(), d = LANG != "fr" && D[t];
+      n.nodeValue = d ? n.__o.replace(t, d) : n.__o;
+    } else if (n.nodeType == 1) {
+      if (n.placeholder !== void 0) {
+        if (n.__ph === void 0) n.__ph = n.placeholder;
+        n.placeholder = LANG != "fr" && D[n.__ph] || n.__ph;
+      }
+      n.childNodes.forEach(trNode);
+    }
+  }
+  function setLang(l) {
+    LANG = l;
+    D = DICT[l] || {};
+    try {
+      localStorage.setItem("hx_lang", l);
+    } catch (e) {
+    }
+    document.documentElement.lang = l;
+    document.documentElement.dir = l == "ar" ? "rtl" : "ltr";
+    $("#langA").value = l;
+    $("#langM").value = l;
+    trNode(document.body);
+  }
+  new MutationObserver((ms) => {
+    if (LANG != "fr") ms.forEach((m) => m.addedNodes.forEach(trNode));
+  }).observe(document.body, { childList: true, subtree: true });
+  $("#langA").onchange = (e) => setLang(e.target.value);
+  $("#langM").onchange = (e) => setLang(e.target.value);
+  setLang(LANG);
   const logo = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#1e6bff" stroke-width="5" stroke-dasharray="90 20"/><circle cx="100" cy="100" r="82" fill="none" stroke="#12b76a" stroke-width="4" stroke-dasharray="60 25"/><circle cx="100" cy="100" r="72" fill="none" stroke="#e5383b" stroke-width="3" stroke-dasharray="30 20"/><polygon points="100,22 172,100 100,178 28,100" fill="#b9f2ff" stroke="#4ab8d8" stroke-width="3"/><polygon points="100,22 128,100 100,100 72,100" fill="#fff" opacity=".5"/><path d="M78 70v60M122 70v60M78 100h44" stroke="#1e6bff" stroke-width="13" stroke-linecap="round" fill="none"/><polygon points="100,2 108,12 100,22 92,12" fill="#1e6bff"/><polygon points="198,100 188,108 178,100 188,92" fill="#e5383b"/><polygon points="100,198 92,188 100,178 108,188" fill="#12b76a"/><polygon points="2,100 12,92 22,100 12,108" fill="#b9f2ff"/></svg>`;
   $("#lgb").innerHTML = logo(120);
   $("#lgs").innerHTML = logo(32);
@@ -76,10 +121,10 @@ window.__main = function() {
   const mdFr = (m) => {
     if (!m) return "";
     const [a, b] = m.split("-");
-    return new Date(2e3, a - 1, +b).toLocaleDateString("fr", { day: "numeric", month: "long" });
+    return new Date(2e3, a - 1, +b).toLocaleDateString(LANG, { day: "numeric", month: "long" });
   };
-  function badge(id, n) {
-    nb[id] = n ? nb[id] + n : 0;
+  function badge(id, n, abs) {
+    nb[id] = abs ? n : n ? nb[id] + n : 0;
     const e = $("#" + id);
     e.textContent = nb[id];
     e.hidden = !nb[id];
@@ -99,7 +144,7 @@ window.__main = function() {
   const CD = ["Bas-Uele", "\xC9quateur", "Haut-Katanga", "Haut-Lomami", "Haut-Uele", "Ituri", "Kasa\xEF", "Kasa\xEF-Central", "Kasa\xEF-Oriental", "Kinshasa", "Kongo-Central", "Kwango", "Kwilu", "Lomami", "Lualaba", "Mai-Ndombe", "Maniema", "Mongala", "Nord-Kivu", "Nord-Ubangi", "Sankuru", "Sud-Kivu", "Sud-Ubangi", "Tanganyika", "Tshopo", "Tshuapa"];
   const rn = (() => {
     try {
-      return new Intl.DisplayNames(["fr"], { type: "region" });
+      return new Intl.DisplayNames([LANG], { type: "region" });
     } catch (e) {
       return null;
     }
@@ -125,7 +170,7 @@ window.__main = function() {
       $("#" + pid).value = p0 || "";
       return;
     }
-    const L = geo.c.map(([i, n]) => [i, cname(i, n)]).sort((a, b) => a[1].localeCompare(b[1], "fr"));
+    const L = geo.c.map(([i, n]) => [i, cname(i, n)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
     cs.innerHTML = '<option value="">\u2014 Pays \u2014</option>' + L.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join("");
     const fill = (s) => {
       const l = cs.value === "CD" ? CD : geo.s[cs.value] || [];
@@ -193,7 +238,7 @@ window.__main = function() {
     await sb.auth.signOut();
     location.reload();
   };
-  const VIEWS = ["news", "feed", "vid", "dm", "me"];
+  const VIEWS = ["news", "feed", "vid", "dm", "me", "fr"];
   function go(v) {
     $$("nav button").forEach((x) => x.classList.toggle("on", x.dataset.v == v));
     VIEWS.forEach((x) => $("#v-" + x).hidden = x != v);
@@ -204,11 +249,8 @@ window.__main = function() {
       people();
       badge("bd", 0);
     }
-    if (v == "me") {
-      drawMe();
-      friends();
-      badge("bf", 0);
-    }
+    if (v == "me") drawMe();
+    if (v == "fr") friends();
     if (v == "vid") loadVideos();
     if (v == "feed") loadPosts();
   }
@@ -247,6 +289,8 @@ window.__main = function() {
     chips();
     loadNews("Monde");
     await loadFriends();
+    refreshBadge();
+    loadCfg();
     birthdays();
     loadPosts();
     sb.channel("hx").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (m) => {
@@ -262,13 +306,16 @@ window.__main = function() {
         badge("bd", 1);
         if (!$("#v-dm").hidden) people();
       }
-    }).on("postgres_changes", { event: "INSERT", schema: "public", table: "friends", filter: `b=eq.${me.id}` }, () => {
+    }).on("postgres_changes", { event: "INSERT", schema: "public", table: "friends", filter: `b=eq.${me.id}` }, async () => {
+      await loadFriends();
+      refreshBadge();
       note("ami", "\u{1F44B} Nouvelle invitation d'ami");
-      badge("bf", 1);
-      loadFriends();
-    }).on("postgres_changes", { event: "UPDATE", schema: "public", table: "friends", filter: `a=eq.${me.id}` }, () => {
-      note("ami", "\u2705 Une invitation a \xE9t\xE9 accept\xE9e");
-      loadFriends();
+      if (!$("#v-fr").hidden) friends();
+    }).on("postgres_changes", { event: "UPDATE", schema: "public", table: "friends", filter: `a=eq.${me.id}` }, async (m) => {
+      await loadFriends();
+      const n = (PROF[m.new.b] || {}).name || "Quelqu'un";
+      note("ami", m.new.status == "accepted" ? "\u2705 " + n + " a accept\xE9 votre invitation" : "\u274C " + n + " a refus\xE9 votre invitation");
+      if (!$("#v-fr").hidden) friends();
     }).on("postgres_changes", { event: "INSERT", schema: "public", table: "comments" }, (m) => {
       if (mine.has(m.new.post_id) && m.new.user_id != me.id) note("com", "\u{1F4AC} Nouveau commentaire sur votre publication");
     }).on("postgres_changes", { event: "INSERT", schema: "public", table: "likes" }, (m) => {
@@ -288,10 +335,10 @@ window.__main = function() {
   }
   const FEEDS = { Monde: "https://www.france24.com/fr/rss", Afrique: "https://www.rfi.fr/fr/afrique/rss", Europe: "https://www.rfi.fr/fr/europe/rss", Am\u00E9riques: "https://www.rfi.fr/fr/ameriques/rss", "Asie-Pacifique": "https://www.rfi.fr/fr/asie-pacifique/rss", "Moyen-Orient": "https://www.rfi.fr/fr/moyen-orient/rss" };
   function chips() {
-    $("#chips").innerHTML = Object.keys(FEEDS).map((k, i) => `<button class="${i ? "" : "on"}">${k}</button>`).join("");
+    $("#chips").innerHTML = Object.keys(FEEDS).map((k, i) => `<button class="${i ? "" : "on"}" data-k="${k}">${k}</button>`).join("");
     $$("#chips button").forEach((b) => b.onclick = () => {
       $$("#chips button").forEach((x) => x.classList.toggle("on", x === b));
-      loadNews(b.textContent);
+      loadNews(b.dataset.k);
     });
   }
   async function loadNews(c) {
@@ -367,7 +414,7 @@ window.__main = function() {
   function card(p) {
     var _a;
     const L = p.likes.some((l) => l.user_id == me.id), pr = p.profiles || {};
-    return `<div class="c"><div>${av(pr.avatar, p.user_id)}<b>${esc(pr.name)}</b> <span class="t">${new Date(p.created_at).toLocaleString("fr")}</span></div>${p.activity ? `<div class="t" style="margin-top:4px">${esc(p.activity)}</div>` : ""}${p.body ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(p.body)}</div>` : ""}${p.image ? `<img class="p" loading="lazy" src="${esc(p.image)}">` : ""}${p.video ? `<video class="p" src="${esc(p.video)}" controls playsinline loop muted preload="metadata"></video>` : ""}${p.audio ? `<audio controls src="${esc(p.audio)}" style="width:100%;margin-top:8px"></audio>` : ""}<div class="r"><div id="c${p.id}" style="width:100%"></div><button class="g" data-l="${p.id}" data-on="${L}">${L ? "\u{1F49C}" : "\u{1F90D}"} ${p.likes.length}</button><button class="g" data-c="${p.id}">\u{1F4AC} ${((_a = p.comments[0]) == null ? void 0 : _a.count) || 0}</button><button class="g" data-r="${p.id}">\u{1F6A9}</button>${p.user_id == me.id ? `<button class="g" data-d="${p.id}">\u{1F5D1}\uFE0F</button>` : ""}</div></div>`;
+    return `<div class="c"><div>${av(pr.avatar, p.user_id)}<b>${esc(pr.name)}</b> <span class="t">${new Date(p.created_at).toLocaleString(LANG)}</span></div>${p.activity ? `<div class="t" style="margin-top:4px">${esc(p.activity)}</div>` : ""}${p.body ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(p.body)}</div>` : ""}${p.image ? `<img class="p" loading="lazy" src="${esc(p.image)}">` : ""}${p.video ? `<video class="p" src="${esc(p.video)}" controls playsinline loop muted preload="metadata"></video>` : ""}${p.audio ? `<audio controls src="${esc(p.audio)}" style="width:100%;margin-top:8px"></audio>` : ""}<div class="r"><div id="c${p.id}" style="width:100%"></div><button class="g" data-l="${p.id}" data-on="${L}">${L ? "\u{1F49C}" : "\u{1F90D}"} ${p.likes.length}</button><button class="g" data-c="${p.id}">\u{1F4AC} ${((_a = p.comments[0]) == null ? void 0 : _a.count) || 0}</button><button class="g" data-r="${p.id}">\u{1F6A9}</button>${p.user_id == me.id ? `<button class="g" data-d="${p.id}">\u{1F5D1}\uFE0F</button>` : ""}</div></div>`;
   }
   function wire(box, reload) {
     box.querySelectorAll("[data-l]").forEach((b) => b.onclick = async () => {
@@ -456,44 +503,119 @@ window.__main = function() {
   async function loadFriends() {
     const { data: f } = await sb.from("friends").select("*");
     FR = f || [];
-    const ids = FR.filter((x) => x.status == "accepted").map((x) => x.a == me.id ? x.b : x.a);
+    const ids = [...new Set(FR.map((x) => x.a == me.id ? x.b : x.a))];
     if (!ids.length) {
       FP = [];
       return;
     }
-    const { data } = await sb.from("profiles").select("id,name,avatar,bday").in("id", ids);
-    FP = data || [];
+    const { data } = await sb.from("profiles").select("id,name,avatar,bday,country,city").in("id", ids);
+    (data || []).forEach((p) => PROF[p.id] = p);
+    FP = FR.filter((x) => x.status == "accepted").map((x) => PROF[x.a == me.id ? x.b : x.a]).filter(Boolean);
+  }
+  const rel = (id) => FR.find((x) => x.a == id || x.b == id);
+  const ckE = (r) => {
+    if (r && r.error) {
+      alert("Erreur : " + r.error.message);
+      return false;
+    }
+    return true;
+  };
+  function refreshBadge() {
+    badge("bf", FR.filter((x) => x.b == me.id && x.status == "pending").length, 1);
+  }
+  async function invite(id) {
+    if (!ckE(await sb.from("friends").insert({ b: id }))) return false;
+    await loadFriends();
+    refreshBadge();
+    return true;
+  }
+  async function respond(id, s) {
+    if (ckE(await sb.from("friends").update({ status: s }).match({ a: id, b: me.id }))) {
+      await loadFriends();
+      refreshBadge();
+    }
   }
   async function friends() {
     await loadFriends();
-    const q = ($("#fs").value || "").trim().replace(/[,%()]/g, "");
-    let qq = sb.from("profiles").select("id,name,country,avatar").neq("id", me.id);
-    if (q) qq = qq.or(`name.ilike.%${q}%,country.ilike.%${q}%,city.ilike.%${q}%`);
-    const { data: u } = await qq.order("name").limit(100);
-    const stt = (id) => FR.find((x) => x.a == id || x.b == id);
-    $("#fr").innerHTML = (u || []).map((x) => {
-      const r = stt(x.id);
-      let a;
-      if (!r) a = `<button data-a="${x.id}">Inviter</button>`;
-      else if (r.status == "accepted") a = '<span class="t">\u2714 Ami</span>';
-      else if (r.a == me.id) a = '<span class="t">Invitation envoy\xE9e</span>';
-      else a = `<button data-k="${x.id}">Accepter</button><button class="g" data-x="${x.id}">Refuser</button>`;
-      return `<div class="r sp">${av(x.avatar, x.id)}<span style="flex:1"><b>${esc(x.name)}</b><br><span class="t">${esc(x.country)}</span></span>${a}</div>`;
-    }).join("") || '<p class="t">Aucun membre trouv\xE9.</p>';
-    const b = $("#fr");
-    b.querySelectorAll("[data-a]").forEach((e) => e.onclick = async () => {
-      await sb.from("friends").insert({ b: e.dataset.a });
+    refreshBadge();
+    const R = FR.filter((x) => x.b == me.id && x.status == "pending"), S = FR.filter((x) => x.a == me.id);
+    $("#ftabs").innerHTML = [["amis", T("Amis") + " (" + FP.length + ")"], ["recues", T("Re\xE7ues") + " (" + R.length + ")"], ["envoyees", T("Envoy\xE9es") + " (" + S.length + ")"], ["decouvrir", "D\xE9couvrir"]].map(([k, t]) => `<button class="${k == FT ? "on" : ""}" data-t="${k}">${t}</button>`).join("");
+    $$("#ftabs button").forEach((b2) => b2.onclick = () => {
+      FT = b2.dataset.t;
       friends();
     });
+    $("#fs").hidden = FT != "decouvrir";
+    const row = (p, sub, act) => `<div class="r sp">${av(p.avatar, p.id)}<span style="flex:1;min-width:0"><b>${esc(p.name)}</b><br><span class="t">${sub}</span></span>${act}</div>`, none = (t) => `<p class="t">${t}</p>`;
+    let h = "";
+    if (FT == "amis") h = FP.map((p) => row(p, "\u2705 Ami \xB7 " + esc(p.country || ""), `<button data-m="${p.id}">\u{1F4AC}</button><button class="g" data-del="${p.id}">Retirer</button>`)).join("") || none("Aucun ami pour le moment. Invitez des membres dans \xAB D\xE9couvrir \xBB.");
+    else if (FT == "recues") h = R.map((x) => row(PROF[x.a] || { id: x.a, name: "Membre" }, "\u{1F44B} Vous invite", `<button data-k="${x.a}">Accepter</button><button class="g" data-x="${x.a}">Refuser</button>`)).join("") || none("Aucune invitation re\xE7ue.");
+    else if (FT == "envoyees") h = S.map((x) => {
+      const l = x.status == "pending" ? "\u23F3 En attente de confirmation" : x.status == "accepted" ? "\u2705 Invitation accept\xE9e" : "\u274C Invitation refus\xE9e";
+      return row(PROF[x.b] || { id: x.b, name: "Membre" }, l, x.status == "refused" ? `<button class="g" data-re="${x.b}">R\xE9inviter</button>` : `<button class="g" data-m="${x.b}">\u{1F4AC}</button>`);
+    }).join("") || none("Aucune invitation envoy\xE9e.");
+    else {
+      const q = ($("#fs").value || "").trim().replace(/[,%()]/g, "");
+      let qq = sb.from("profiles").select("id,name,country,avatar").neq("id", me.id);
+      if (q) qq = qq.or(`name.ilike.%${q}%,country.ilike.%${q}%,city.ilike.%${q}%`);
+      const { data: u } = await qq.order("name").limit(60);
+      h = (u || []).filter((p) => !rel(p.id)).map((p) => row(p, esc(p.country || ""), `<button data-a="${p.id}">Inviter</button><button class="g" data-m="${p.id}">\u{1F4AC}</button>`)).join("") || none("Aucun membre \xE0 inviter pour le moment.");
+    }
+    const b = $("#fr");
+    b.innerHTML = h;
+    b.querySelectorAll("[data-a]").forEach((e) => e.onclick = async () => {
+      if (await invite(e.dataset.a)) friends();
+    });
     b.querySelectorAll("[data-k]").forEach((e) => e.onclick = async () => {
-      await sb.from("friends").update({ status: "accepted" }).match({ a: e.dataset.k, b: me.id });
+      await respond(e.dataset.k, "accepted");
       friends();
     });
     b.querySelectorAll("[data-x]").forEach((e) => e.onclick = async () => {
-      await sb.from("friends").delete().match({ a: e.dataset.x, b: me.id });
+      await respond(e.dataset.x, "refused");
       friends();
     });
+    b.querySelectorAll("[data-re]").forEach((e) => e.onclick = async () => {
+      await sb.from("friends").delete().match({ a: me.id, b: e.dataset.re });
+      if (await invite(e.dataset.re)) friends();
+    });
+    b.querySelectorAll("[data-del]").forEach((e) => e.onclick = async () => {
+      if (confirm("Retirer cet ami ?")) {
+        const i = e.dataset.del;
+        await sb.from("friends").delete().or(`and(a.eq.${me.id},b.eq.${i}),and(a.eq.${i},b.eq.${me.id})`);
+        friends();
+      }
+    });
+    b.querySelectorAll("[data-m]").forEach((e) => e.onclick = () => {
+      go("dm");
+      openChat(e.dataset.m);
+    });
     b.querySelectorAll("[data-u]").forEach((e) => e.onclick = () => openProfile(e.dataset.u));
+  }
+  $("#hf").onclick = () => go("fr");
+  $("#gofr").onclick = () => go("fr");
+  $("#invc").onclick = () => inviteContacts();
+  async function loadCfg() {
+    try {
+      const { data } = await sb.from("app_config").select("*").eq("key", "invite_link").maybeSingle();
+      LINK = data && data.value || "";
+    } catch (e) {
+    }
+  }
+  async function inviteContacts() {
+    const txt = INV[LANG] + (LINK || "");
+    try {
+      const S = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Share;
+      if (S) {
+        await S.share({ title: "Rejoins-moi sur Hexa", text: txt, dialogTitle: "Inviter mes contacts" });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: "Hexa", text: txt });
+        return;
+      }
+    } catch (e) {
+      if (/cancel|abort|dismiss/i.test(String(e && (e.message || e.name)))) return;
+    }
+    location.href = "sms:?&body=" + encodeURIComponent(txt);
   }
   let ft;
   $("#fs").oninput = () => {
@@ -507,27 +629,62 @@ window.__main = function() {
       const o = m.sender == me.id ? m.receiver : m.sender;
       if (!LAST[o]) LAST[o] = m;
     });
+    const miss = Object.keys(LAST).filter((i) => !PROF[i]);
+    if (miss.length) {
+      const { data: p } = await sb.from("profiles").select("id,name,avatar,bday,country,city").in("id", miss);
+      (p || []).forEach((x) => PROF[x.id] = x);
+    }
     drawChats();
   }
   const hhmm = (t) => {
     const d = new Date(t), n = /* @__PURE__ */ new Date();
-    return d.toDateString() == n.toDateString() ? d.toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("fr", { day: "2-digit", month: "2-digit" });
+    return d.toDateString() == n.toDateString() ? d.toLocaleTimeString(LANG, { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString(LANG, { day: "2-digit", month: "2-digit" });
   };
-  function drawChats() {
-    const q = ($("#dmq").value || "").toLowerCase(), F = FP.filter((f) => (f.name || "").toLowerCase().includes(q));
-    $("#stories").innerHTML = [...F].sort((x, y) => ONLINE.has(y.id) - ONLINE.has(x.id)).map((f) => `<div class="st" data-o="${f.id}"><img src="${esc(f.avatar || AV)}">${ONLINE.has(f.id) ? '<span class="dot"></span>' : ""}<div>${esc((f.name || "").split(" ")[0])}</div></div>`).join("") || `<p class="t">Aucun ami pour le moment. Invitez quelqu'un dans \xAB Moi \xBB > Amis : il doit accepter avant que vous puissiez discuter.</p>`;
-    $("#chats").innerHTML = [...F].sort((x, y) => {
+  async function drawChats() {
+    const q = ($("#dmq").value || "").trim().replace(/[,%()]/g, "").toLowerCase(), has = (f) => f && (f.name || "").toLowerCase().includes(q), F = FP.filter(has), ids = [.../* @__PURE__ */ new Set([...FP.map((f) => f.id), ...Object.keys(LAST)])].map((i) => PROF[i]).filter(has);
+    $("#stories").innerHTML = [...F].sort((x, y) => ONLINE.has(y.id) - ONLINE.has(x.id)).map((f) => `<div class="st" data-o="${f.id}"><img src="${esc(f.avatar || AV)}">${ONLINE.has(f.id) ? '<span class="dot"></span>' : ""}<div>${esc((f.name || "").split(" ")[0])}</div></div>`).join("") || `<p class="t">Aucun ami pour le moment : touchez \u{1F465} en haut pour inviter des membres, ou cherchez un nom ci-dessus pour \xE9crire \xE0 quelqu'un.</p>`;
+    let h = ids.sort((x, y) => {
       var _a, _b;
       return new Date(((_a = LAST[y.id]) == null ? void 0 : _a.created_at) || 0) - new Date(((_b = LAST[x.id]) == null ? void 0 : _b.created_at) || 0);
     }).map((f) => {
-      const m = LAST[f.id], un = m && m.sender == f.id && new Date(m.created_at) > (READ[f.id] || 0), pv = m ? (m.sender == me.id ? "Vous : " : "") + (m.body || "\u{1F3A4} Message vocal") : "Dites bonjour \u{1F44B}";
-      return `<div class="cr ${un ? "un" : ""}" data-o="${f.id}"><div style="position:relative">${av(f.avatar, "", "av big2")}${ONLINE.has(f.id) ? '<span class="dot"></span>' : ""}</div><div style="flex:1;min-width:0"><div class="nm">${esc(f.name)}</div><div class="pv t">${esc(pv)}</div></div>${m ? `<span class="t">${hhmm(m.created_at)}</span>` : ""}</div>`;
+      const m = LAST[f.id], r = rel(f.id), un = m && m.sender == f.id && new Date(m.created_at) > (READ[f.id] || 0), pv = m ? (m.sender == me.id ? "Vous : " : "") + (m.body || "\u{1F3A4} Message vocal") : "Dites bonjour \u{1F44B}", tag = r && r.status == "accepted" ? "" : ' <span class="tag">pas encore ami</span>';
+      return `<div class="cr ${un ? "un" : ""}" data-o="${f.id}"><div style="position:relative">${av(f.avatar, "", "av big2")}${ONLINE.has(f.id) ? '<span class="dot"></span>' : ""}</div><div style="flex:1;min-width:0"><div class="nm">${esc(f.name)}${tag}</div><div class="pv t">${esc(pv)}</div></div>${m ? `<span class="t">${hhmm(m.created_at)}</span>` : ""}</div>`;
     }).join("");
+    $("#chats").innerHTML = h;
     $$("#dml [data-o]").forEach((e) => e.onclick = () => openChat(e.dataset.o));
+    if (q.length >= 2) {
+      const { data: o } = await sb.from("profiles").select("id,name,avatar,country").neq("id", me.id).ilike("name", "%" + q + "%").limit(15);
+      const L = (o || []).filter((p) => !ids.some((f) => f.id == p.id));
+      L.forEach((p) => PROF[p.id] = PROF[p.id] || p);
+      if (L.length && ($("#dmq").value || "").trim().toLowerCase() == q) {
+        $("#chats").innerHTML = h + '<div class="t" style="padding:10px 0 2px">Autres membres</div>' + L.map((p) => `<div class="cr" data-o="${p.id}">${av(p.avatar, "", "av big2")}<div style="flex:1"><div class="nm">${esc(p.name)}</div><div class="pv t">${esc(p.country || "")}</div></div></div>`).join("");
+        $$("#chats [data-o]").forEach((e) => e.onclick = () => openChat(e.dataset.o));
+      }
+    }
   }
   function chatHdr() {
-    const f = FP.find((x) => x.id == peer);
+    const f = PROF[peer];
     $("#dmh").innerHTML = f ? `${av(f.avatar, "")}<b>${esc(f.name)}</b> <span class="t">${ONLINE.has(peer) ? "\u{1F7E2} En ligne" : "Hors ligne"}</span>` : "";
+  }
+  function dmRel() {
+    const r = rel(peer), b = $("#dmr");
+    let h = "";
+    if (!r) h = `<span class="t">Votre premier message enverra aussi une invitation d'ami (3 messages maximum avant acceptation).</span>`;
+    else if (r.status == "pending" && r.a == me.id) h = '<span class="tag">\u23F3 Invitation en attente de confirmation</span>';
+    else if (r.status == "refused" && r.a == me.id) h = '<span class="tag">\u274C Invitation refus\xE9e</span>';
+    else if (r.status == "pending") h = '<div class="r sp"><span class="t">\u{1F44B} Cette personne vous invite.</span><span><button data-k>Accepter</button> <button class="g" data-x>Refuser</button></span></div>';
+    b.innerHTML = h;
+    const k = b.querySelector("[data-k]");
+    if (k) {
+      k.onclick = async () => {
+        await respond(peer, "accepted");
+        dmRel();
+      };
+      b.querySelector("[data-x]").onclick = async () => {
+        await respond(peer, "refused");
+        dmRel();
+      };
+    }
   }
   function openChat(id) {
     peer = id;
@@ -539,6 +696,7 @@ window.__main = function() {
     } catch (e) {
     }
     chatHdr();
+    dmRel();
     loadDm();
   }
   $("#dmb").onclick = () => {
@@ -558,9 +716,14 @@ window.__main = function() {
     $("#dm").scrollTop = 1e9;
   }
   async function send(o) {
-    const { error } = await sb.from("messages").insert(__spreadValues({ receiver: peer }, o));
-    if (error) alert("Message refus\xE9 : seul un ami peut recevoir vos messages.");
+    const r = await sb.from("messages").insert(__spreadValues({ receiver: peer }, o));
+    if (r.error) {
+      alert("Message refus\xE9 : " + (/policy|security/i.test(r.error.message) ? "3 messages maximum tant que l'invitation n'est pas accept\xE9e." : r.error.message));
+      return;
+    }
+    if (!rel(peer)) await invite(peer);
     loadDm();
+    dmRel();
   }
   $("#dms").onclick = async () => {
     const b = $("#dmt").value.trim();
@@ -650,21 +813,34 @@ window.__main = function() {
     }
     const { data: p } = await sb.from("profiles").select("*").eq("id", id).single();
     if (!p) return;
+    PROF[id] = PROF[id] || p;
     const { count } = await sb.from("posts").select("id", { count: "exact", head: true }).eq("user_id", id);
-    const r = FR.find((x) => x.a == id || x.b == id);
+    const r = rel(id);
+    let act = "";
+    if (!r) act = '<button id="pfa">Inviter comme ami</button>';
+    else if (r.status == "accepted") act = '<span class="tag">\u2705 Ami</span>';
+    else if (r.status == "pending" && r.a == me.id) act = '<span class="tag">\u23F3 En attente de confirmation</span>';
+    else if (r.status == "pending") act = '<button id="pfk">Accepter</button><button class="g" id="pfr">Refuser</button>';
+    else if (r.a == me.id) act = '<span class="tag">\u274C Invitation refus\xE9e</span>';
     const pf = $("#pf");
     pf.hidden = false;
-    pf.innerHTML = `<div class="c"><button class="g" id="pfx">\u2190 Retour</button>${pHTML(p)}<p class="t">${count || 0} publication(s)</p><div class="r">${r && r.status == "accepted" ? `<button id="pfm">\u{1F4AC} Message</button>` : r ? `<span class="t">Invitation en attente</span>` : `<button id="pfa">Inviter comme ami</button>`}</div></div>`;
+    pf.innerHTML = `<div class="c"><button class="g" id="pfx">\u2190 Retour</button>${pHTML(p)}<p class="t">${count || 0} publication(s)</p><div class="r">${act}<button id="pfm">\u{1F4AC} \xC9crire</button></div></div>`;
     $("#pfx").onclick = () => pf.hidden = true;
-    if ($("#pfa")) $("#pfa").onclick = async () => {
-      await sb.from("friends").insert({ b: id });
-      pf.hidden = true;
-      loadFriends();
-    };
-    if ($("#pfm")) $("#pfm").onclick = () => {
+    $("#pfm").onclick = () => {
       pf.hidden = true;
       go("dm");
       openChat(id);
+    };
+    if ($("#pfa")) $("#pfa").onclick = async () => {
+      if (await invite(id)) openProfile(id);
+    };
+    if ($("#pfk")) $("#pfk").onclick = async () => {
+      await respond(id, "accepted");
+      openProfile(id);
+    };
+    if ($("#pfr")) $("#pfr").onclick = async () => {
+      await respond(id, "refused");
+      openProfile(id);
     };
   }
   function drawMe() {
