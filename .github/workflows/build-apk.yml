@@ -27,6 +27,21 @@ jobs:
           npm install --no-save country-state-city
           node -e "const {Country,State}=require('country-state-city');const s={};State.getAllStates().forEach(x=>{(s[x.countryCode]=s[x.countryCode]||[]).push(x.name)});require('fs').writeFileSync('www/geo.json',JSON.stringify({c:Country.getAllCountries().map(x=>[x.isoCode,x.name]),s}))"
       - run: npx cap add android
+      - name: Cle de signature stable (mises a jour sans desinstaller)
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            mkdir -p ~/.android
+            echo "$KS" | base64 -d > ~/.android/debug.keystore
+          else
+            echo "::warning::Secret DEBUG_KEYSTORE_B64 absent : la signature changera a chaque construction"
+          fi
+      - name: Numero de version
+        run: |
+          V=$(grep -o 'APP_VERSION = [0-9.]*' www/app.js | head -1 | grep -o '[0-9.]*$')
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$V\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
       - name: Installer ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Icône Hexa
