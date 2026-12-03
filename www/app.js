@@ -19,6 +19,7 @@ var __spreadValues = (a, b) => {
 var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 window.__main = function() {
   window.__ok = 1;
+  const APP_VERSION = 1;
   const SUPABASE_URL = "https://suykgfwijmmiezxcggqo.supabase.co", SUPABASE_KEY = "sb_publishable_E82U1Tz2aTKL_ajaNxfXgA_h54LUux7";
   const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
   const esc = (s) => String(s != null ? s : "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -48,7 +49,7 @@ window.__main = function() {
     }
   }, 3e3);
   const LANGS = ["fr", "en", "es", "pt", "ar", "sw"], DICT = {}, INV = { fr: "Salut ! Rejoins-moi sur Hexa, le r\xE9seau social qui connecte le monde entier \u{1F30D} T\xE9l\xE9charge l'application ici : ", en: "Hi! Join me on Hexa, the social network that connects the whole world \u{1F30D} Download the app here: ", es: "\xA1Hola! \xDAnete a m\xED en Hexa, la red social que conecta al mundo entero \u{1F30D} Descarga la app aqu\xED: ", pt: "Oi! Junte-se a mim no Hexa, a rede social que conecta o mundo inteiro \u{1F30D} Baixe o app aqui: ", ar: "\u0645\u0631\u062D\u0628\u064B\u0627! \u0627\u0646\u0636\u0645 \u0625\u0644\u064A\u0651 \u0639\u0644\u0649 Hexa\u060C \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A\u0629 \u0627\u0644\u062A\u064A \u062A\u0631\u0628\u0637 \u0627\u0644\u0639\u0627\u0644\u0645 \u0628\u0623\u0633\u0631\u0647 \u{1F30D} \u062D\u0645\u0651\u0644 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0645\u0646 \u0647\u0646\u0627: ", sw: "Habari! Jiunge nami kwenye Hexa, mtandao wa kijamii unaounganisha dunia nzima \u{1F30D} Pakua programu hapa: " };
-  [["Actualit\xE9s", "News", "Noticias", "Not\xEDcias", "\u0627\u0644\u0623\u062E\u0628\u0627\u0631", "Habari"], ["Fil", "Feed", "Inicio", "In\xEDcio", "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", "Mwanzo"], ["Vid\xE9os", "Videos", "V\xEDdeos", "V\xEDdeos", "\u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A", "Video"], ["Messages", "Messages", "Mensajes", "Mensagens", "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", "Ujumbe"], ["Moi", "Me", "Yo", "Eu", "\u0623\u0646\u0627", "Mimi"], ["D\xE9connexion", "Log out", "Cerrar sesi\xF3n", "Sair", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C", "Toka"], ["Connectez-vous au monde entier", "Connect with the whole world", "Con\xE9ctate con todo el mundo", "Conecte-se com o mundo inteiro", "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0639\u0627\u0644\u0645 \u0628\u0623\u0633\u0631\u0647", "Ungana na dunia nzima"], ["Se connecter", "Log in", "Iniciar sesi\xF3n", "Entrar", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "Ingia"], ["Cr\xE9er mon compte", "Create my account", "Crear mi cuenta", "Criar minha conta", "\u0625\u0646\u0634\u0627\u0621 \u062D\u0633\u0627\u0628\u064A", "Fungua akaunti yangu"], ["Pas de compte ? Cr\xE9er mon compte", "No account? Create one", "\xBFSin cuenta? Crea una", "Sem conta? Crie uma", "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u062D\u0633\u0627\u0628\u061F \u0623\u0646\u0634\u0626 \u062D\u0633\u0627\u0628\u064B\u0627", "Huna akaunti? Fungua moja"], ["J'ai d\xE9j\xE0 un compte", "I already have an account", "Ya tengo una cuenta", "J\xE1 tenho uma conta", "\u0644\u062F\u064A \u062D\u0633\u0627\u0628 \u0628\u0627\u0644\u0641\u0639\u0644", "Nina akaunti tayari"], ["Mot de passe oubli\xE9 ?", "Forgot password?", "\xBFOlvidaste tu contrase\xF1a?", "Esqueceu a senha?", "\u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u061F", "Umesahau nenosiri?"], ["E-mail *", "Email *", "Correo electr\xF3nico *", "E-mail *", "\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A *", "Barua pepe *"], ["Mot de passe * (8 caract\xE8res min.)", "Password * (min. 8 characters)", "Contrase\xF1a * (m\xEDn. 8 caracteres)", "Senha * (m\xEDn. 8 caracteres)", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 * (8 \u0623\u062D\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644)", "Nenosiri * (angalau herufi 8)"], ["Pr\xE9nom *", "First name *", "Nombre *", "Nome *", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 *", "Jina la kwanza *"], ["Nom *", "Last name *", "Apellido *", "Sobrenome *", "\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629 *", "Jina la ukoo *"], ["Post-nom", "Middle name", "Segundo apellido", "Nome do meio", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0633\u0637", "Jina la kati"], ["Sexe", "Gender", "Sexo", "Sexo", "\u0627\u0644\u062C\u0646\u0633", "Jinsia"], ["Masculin", "Male", "Masculino", "Masculino", "\u0630\u0643\u0631", "Mwanaume"], ["F\xE9minin", "Female", "Femenino", "Feminino", "\u0623\u0646\u062B\u0649", "Mwanamke"], ["Autre", "Other", "Otro", "Outro", "\u0622\u062E\u0631", "Nyingine"], ["Naissance *", "Birth date *", "Nacimiento *", "Nascimento *", "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u064A\u0644\u0627\u062F *", "Kuzaliwa *"], ["Nationalit\xE9", "Nationality", "Nacionalidad", "Nacionalidade", "\u0627\u0644\u062C\u0646\u0633\u064A\u0629", "Utaifa"], ["Pays de r\xE9sidence *", "Country of residence *", "Pa\xEDs de residencia *", "Pa\xEDs de resid\xEAncia *", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629 *", "Nchi unayoishi *"], ["Province / r\xE9gion", "Province / region", "Provincia / regi\xF3n", "Prov\xEDncia / regi\xE3o", "\u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629 / \u0627\u0644\u0645\u0646\u0637\u0642\u0629", "Mkoa / kanda"], ["Ville *", "City *", "Ciudad *", "Cidade *", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 *", "Mji *"], ["T\xE9l\xE9phone *", "Phone *", "Tel\xE9fono *", "Telefone *", "\u0627\u0644\u0647\u0627\u062A\u0641 *", "Simu *"], ["Adresse", "Address", "Direcci\xF3n", "Endere\xE7o", "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", "Anwani"], ["\u{1F4F7} Photo de profil", "\u{1F4F7} Profile photo", "\u{1F4F7} Foto de perfil", "\u{1F4F7} Foto de perfil", "\u{1F4F7} \u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "\u{1F4F7} Picha ya wasifu"], ["Quoi de neuf ?", "What's new?", "\xBFQu\xE9 hay de nuevo?", "O que h\xE1 de novo?", "\u0645\u0627 \u0627\u0644\u062C\u062F\u064A\u062F\u061F", "Habari gani?"], ["Activit\xE9\u2026", "Activity\u2026", "Actividad\u2026", "Atividade\u2026", "\u0627\u0644\u0646\u0634\u0627\u0637\u2026", "Shughuli\u2026"], ["\u{1F60A} Heureux", "\u{1F60A} Happy", "\u{1F60A} Feliz", "\u{1F60A} Feliz", "\u{1F60A} \u0633\u0639\u064A\u062F", "\u{1F60A} Furaha"], ["\u{1F3B5} J'\xE9coute", "\u{1F3B5} Listening", "\u{1F3B5} Escuchando", "\u{1F3B5} Ouvindo", "\u{1F3B5} \u0623\u0633\u062A\u0645\u0639", "\u{1F3B5} Nasikiliza"], ["\u{1F37D}\uFE0F Je mange", "\u{1F37D}\uFE0F Eating", "\u{1F37D}\uFE0F Comiendo", "\u{1F37D}\uFE0F Comendo", "\u{1F37D}\uFE0F \u0622\u0643\u0644", "\u{1F37D}\uFE0F Nakula"], ["\u2708\uFE0F Je voyage", "\u2708\uFE0F Traveling", "\u2708\uFE0F Viajando", "\u2708\uFE0F Viajando", "\u2708\uFE0F \u0623\u0633\u0627\u0641\u0631", "\u2708\uFE0F Nasafiri"], ["\u{1F4DA} J'\xE9tudie", "\u{1F4DA} Studying", "\u{1F4DA} Estudiando", "\u{1F4DA} Estudando", "\u{1F4DA} \u0623\u062F\u0631\u0633", "\u{1F4DA} Nasoma"], ["\u{1F4BC} Je travaille", "\u{1F4BC} Working", "\u{1F4BC} Trabajando", "\u{1F4BC} Trabalhando", "\u{1F4BC} \u0623\u0639\u0645\u0644", "\u{1F4BC} Nafanya kazi"], ["Publier", "Post", "Publicar", "Publicar", "\u0646\u0634\u0631", "Chapisha"], ["\u{1F3A4} Vocal", "\u{1F3A4} Voice", "\u{1F3A4} Voz", "\u{1F3A4} Voz", "\u{1F3A4} \u0635\u0648\u062A", "\u{1F3A4} Sauti"], ["\u{1F3AC} Courtes vid\xE9os", "\u{1F3AC} Short videos", "\u{1F3AC} V\xEDdeos cortos", "\u{1F3AC} V\xEDdeos curtos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u0642\u0635\u064A\u0631\u0629", "\u{1F3AC} Video fupi"], ["L\xE9gende (facultatif)", "Caption (optional)", "Descripci\xF3n (opcional)", "Legenda (opcional)", "\u0648\u0635\u0641 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)", "Maelezo (hiari)"], ["\uFF0B Publier une vid\xE9o (60 s, 25 Mo max)", "\uFF0B Post a video (60 s, 25 MB max)", "\uFF0B Publicar un v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B Publicar um v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B \u0627\u0646\u0634\u0631 \u0641\u064A\u062F\u064A\u0648 (60 \u062B\u0627\u0646\u064A\u0629\u060C 25 \u0645\u064A\u063A\u0627\u0628\u0627\u064A\u062A)", "\uFF0B Chapisha video (sekunde 60, MB 25)"], ["\u{1F4AC} Messages", "\u{1F4AC} Messages", "\u{1F4AC} Mensajes", "\u{1F4AC} Mensagens", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644", "\u{1F4AC} Ujumbe"], ["Rechercher un ami\u2026", "Search for a friend\u2026", "Buscar un amigo\u2026", "Procurar um amigo\u2026", "\u0627\u0628\u062D\u062B \u0639\u0646 \u0635\u062F\u064A\u0642\u2026", "Tafuta rafiki\u2026"], ["Message priv\xE9\u2026", "Private message\u2026", "Mensaje privado\u2026", "Mensagem privada\u2026", "\u0631\u0633\u0627\u0644\u0629 \u062E\u0627\u0635\u0629\u2026", "Ujumbe wa faragha\u2026"], ["Envoyer", "Send", "Enviar", "Enviar", "\u0625\u0631\u0633\u0627\u0644", "Tuma"], ["Rechercher par nom, ville ou pays\u2026", "Search by name, city or country\u2026", "Buscar por nombre, ciudad o pa\xEDs\u2026", "Pesquisar por nome, cidade ou pa\xEDs\u2026", "\u0627\u0628\u062D\u062B \u0628\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0623\u0648 \u0627\u0644\u0628\u0644\u062F\u2026", "Tafuta kwa jina, mji au nchi\u2026"], ["\u270F\uFE0F Modifier mon profil", "\u270F\uFE0F Edit my profile", "\u270F\uFE0F Editar mi perfil", "\u270F\uFE0F Editar meu perfil", "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0645\u0644\u0641\u064A", "\u270F\uFE0F Hariri wasifu wangu"], ["Photo de profil", "Profile photo", "Foto de perfil", "Foto de perfil", "\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "Picha ya wasifu"], ["\xC0 propos de moi", "About me", "Sobre m\xED", "Sobre mim", "\u0646\u0628\u0630\u0629 \u0639\u0646\u064A", "Kunihusu"], ["Pays de r\xE9sidence", "Country of residence", "Pa\xEDs de residencia", "Pa\xEDs de resid\xEAncia", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629", "Nchi ninayoishi"], ["Ville", "City", "Ciudad", "Cidade", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629", "Mji"], ["Pays d'origine", "Country of origin", "Pa\xEDs de origen", "Pa\xEDs de origem", "\u0628\u0644\u062F \u0627\u0644\u0623\u0635\u0644", "Nchi ya asili"], ["Province d'origine", "Province of origin", "Provincia de origen", "Prov\xEDncia de origem", "\u0645\u0642\u0627\u0637\u0639\u0629 \u0627\u0644\u0623\u0635\u0644", "Mkoa wa asili"], ["Profession", "Occupation", "Profesi\xF3n", "Profiss\xE3o", "\u0627\u0644\u0645\u0647\u0646\u0629", "Taaluma"], ["Employeur", "Employer", "Empleador", "Empregador", "\u062C\u0647\u0629 \u0627\u0644\u0639\u0645\u0644", "Mwajiri"], ["\xC9tudes", "Education", "Estudios", "Estudos", "\u0627\u0644\u062F\u0631\u0627\u0633\u0629", "Masomo"], ["Situation", "Relationship", "Situaci\xF3n", "Situa\xE7\xE3o", "\u0627\u0644\u062D\u0627\u0644\u0629", "Hali"], ["C\xE9libataire", "Single", "Soltero/a", "Solteiro(a)", "\u0623\u0639\u0632\u0628", "Sijaoa"], ["En couple", "In a relationship", "En pareja", "Em um relacionamento", "\u0641\u064A \u0639\u0644\u0627\u0642\u0629", "Katika uhusiano"], ["Mari\xE9(e)", "Married", "Casado/a", "Casado(a)", "\u0645\u062A\u0632\u0648\u062C", "Nimeoa/Nimeolewa"], ["Divorc\xE9(e)", "Divorced", "Divorciado/a", "Divorciado(a)", "\u0645\u0637\u0644\u0642", "Nimeachana"], ["Veuf / veuve", "Widowed", "Viudo/a", "Vi\xFAvo(a)", "\u0623\u0631\u0645\u0644", "Mjane / mgane"], ["Langues", "Languages", "Idiomas", "Idiomas", "\u0627\u0644\u0644\u063A\u0627\u062A", "Lugha"], ["Centres d'int\xE9r\xEAt", "Interests", "Intereses", "Interesses", "\u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645\u0627\u062A", "Mapendeleo"], ["Site web", "Website", "Sitio web", "Site", "\u0645\u0648\u0642\u0639 \u0648\u064A\u0628", "Tovuti"], ["Enregistrer mon profil", "Save my profile", "Guardar mi perfil", "Salvar meu perfil", "\u062D\u0641\u0638 \u0645\u0644\u0641\u064A", "Hifadhi wasifu wangu"], ["\u{1F514} Notifications", "\u{1F514} Notifications", "\u{1F514} Notificaciones", "\u{1F514} Notifica\xE7\xF5es", "\u{1F514} \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A", "\u{1F514} Arifa"], ["\u{1F514} Activer les notifications du t\xE9l\xE9phone", "\u{1F514} Enable phone notifications", "\u{1F514} Activar notificaciones del tel\xE9fono", "\u{1F514} Ativar notifica\xE7\xF5es do telefone", "\u{1F514} \u062A\u0641\u0639\u064A\u0644 \u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0627\u0644\u0647\u0627\u062A\u0641", "\u{1F514} Washa arifa za simu"], ["\u{1F4AC} Messages priv\xE9s", "\u{1F4AC} Private messages", "\u{1F4AC} Mensajes privados", "\u{1F4AC} Mensagens privadas", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u062E\u0627\u0635\u0629", "\u{1F4AC} Ujumbe wa faragha"], ["\u{1F465} Invitations d'amis", "\u{1F465} Friend invitations", "\u{1F465} Invitaciones de amistad", "\u{1F465} Convites de amizade", "\u{1F465} \u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0635\u062F\u0627\u0642\u0629", "\u{1F465} Mialiko ya urafiki"], ["\u{1F49C} Commentaires et j'aime", "\u{1F49C} Comments and likes", "\u{1F49C} Comentarios y me gusta", "\u{1F49C} Coment\xE1rios e curtidas", "\u{1F49C} \u0627\u0644\u062A\u0639\u0644\u064A\u0642\u0627\u062A \u0648\u0627\u0644\u0625\u0639\u062C\u0627\u0628\u0627\u062A", "\u{1F49C} Maoni na vipendwa"], ["\u{1F382} Anniversaires", "\u{1F382} Birthdays", "\u{1F382} Cumplea\xF1os", "\u{1F382} Anivers\xE1rios", "\u{1F382} \u0623\u0639\u064A\u0627\u062F \u0627\u0644\u0645\u064A\u0644\u0627\u062F", "\u{1F382} Siku za kuzaliwa"], ["\u{1F3AC} Nouvelles vid\xE9os", "\u{1F3AC} New videos", "\u{1F3AC} Nuevos v\xEDdeos", "\u{1F3AC} Novos v\xEDdeos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u062C\u062F\u064A\u062F\u0629", "\u{1F3AC} Video mpya"], ["\u{1F310} Langue", "\u{1F310} Language", "\u{1F310} Idioma", "\u{1F310} Idioma", "\u{1F310} \u0627\u0644\u0644\u063A\u0629", "\u{1F310} Lugha"], ["\u{1F465} Mes amis et invitations", "\u{1F465} My friends and invitations", "\u{1F465} Mis amigos e invitaciones", "\u{1F465} Meus amigos e convites", "\u{1F465} \u0623\u0635\u062F\u0642\u0627\u0626\u064A \u0648\u062F\u0639\u0648\u0627\u062A\u064A", "\u{1F465} Marafiki na mialiko yangu"], ["\u{1F465} Amis", "\u{1F465} Friends", "\u{1F465} Amigos", "\u{1F465} Amigos", "\u{1F465} \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "\u{1F465} Marafiki"], ["Amis", "Friends", "Amigos", "Amigos", "\u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "Marafiki"], ["Re\xE7ues", "Received", "Recibidas", "Recebidos", "\u0627\u0644\u0648\u0627\u0631\u062F\u0629", "Zilizopokelewa"], ["Envoy\xE9es", "Sent", "Enviadas", "Enviados", "\u0627\u0644\u0645\u0631\u0633\u0644\u0629", "Zilizotumwa"], ["D\xE9couvrir", "Discover", "Descubrir", "Descobrir", "\u0627\u0643\u062A\u0634\u0641", "Gundua"], ["Inviter", "Invite", "Invitar", "Convidar", "\u062F\u0639\u0648\u0629", "Alika"], ["Accepter", "Accept", "Aceptar", "Aceitar", "\u0642\u0628\u0648\u0644", "Kubali"], ["Refuser", "Decline", "Rechazar", "Recusar", "\u0631\u0641\u0636", "Kataa"], ["Retirer", "Remove", "Quitar", "Remover", "\u0625\u0632\u0627\u0644\u0629", "Ondoa"], ["R\xE9inviter", "Invite again", "Invitar de nuevo", "Convidar de novo", "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062F\u0639\u0648\u0629", "Alika tena"], ["\u{1F44B} Vous invite", "\u{1F44B} Invites you", "\u{1F44B} Te invita", "\u{1F44B} Convida voc\xEA", "\u{1F44B} \u064A\u062F\u0639\u0648\u0643", "\u{1F44B} Anakualika"], ["\u23F3 En attente de confirmation", "\u23F3 Awaiting confirmation", "\u23F3 Pendiente de confirmaci\xF3n", "\u23F3 Aguardando confirma\xE7\xE3o", "\u23F3 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Inasubiri uthibitisho"], ["\u23F3 Invitation en attente de confirmation", "\u23F3 Invitation awaiting confirmation", "\u23F3 Invitaci\xF3n pendiente de confirmaci\xF3n", "\u23F3 Convite aguardando confirma\xE7\xE3o", "\u23F3 \u0627\u0644\u062F\u0639\u0648\u0629 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Mwaliko unasubiri uthibitisho"], ["\u2705 Invitation accept\xE9e", "\u2705 Invitation accepted", "\u2705 Invitaci\xF3n aceptada", "\u2705 Convite aceito", "\u2705 \u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u062F\u0639\u0648\u0629", "\u2705 Mwaliko umekubaliwa"], ["\u274C Invitation refus\xE9e", "\u274C Invitation declined", "\u274C Invitaci\xF3n rechazada", "\u274C Convite recusado", "\u274C \u062A\u0645 \u0631\u0641\u0636 \u0627\u0644\u062F\u0639\u0648\u0629", "\u274C Mwaliko umekataliwa"], ["Aucun ami pour le moment. Invitez des membres dans \xAB D\xE9couvrir \xBB.", "No friends yet. Invite members in \u201CDiscover\u201D.", "A\xFAn no tienes amigos. Invita a miembros en \xABDescubrir\xBB.", "Ainda n\xE3o tem amigos. Convide membros em \xABDescobrir\xBB.", "\u0644\u0627 \u0623\u0635\u062F\u0642\u0627\u0621 \u0628\u0639\u062F. \u0627\u062F\u0639\u064F \u0623\u0639\u0636\u0627\u0621 \u0645\u0646 \xAB\u0627\u0643\u062A\u0634\u0641\xBB.", "Bado huna marafiki. Waalike wanachama kupitia \xABGundua\xBB."], ["Aucune invitation re\xE7ue.", "No invitations received.", "Ninguna invitaci\xF3n recibida.", "Nenhum convite recebido.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0648\u0627\u0631\u062F\u0629.", "Hakuna mialiko iliyopokelewa."], ["Aucune invitation envoy\xE9e.", "No invitations sent.", "Ninguna invitaci\xF3n enviada.", "Nenhum convite enviado.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0645\u0631\u0633\u0644\u0629.", "Hakuna mialiko iliyotumwa."], ["Aucun membre \xE0 inviter pour le moment.", "No members to invite yet.", "No hay miembros para invitar por ahora.", "Nenhum membro para convidar por enquanto.", "\u0644\u0627 \u064A\u0648\u062C\u062F \u0623\u0639\u0636\u0627\u0621 \u0644\u062F\u0639\u0648\u062A\u0647\u0645 \u062D\u0627\u0644\u064A\u064B\u0627.", "Hakuna wanachama wa kualika kwa sasa."], ["\u{1F4F2} Inviter mes contacts", "\u{1F4F2} Invite my contacts", "\u{1F4F2} Invitar a mis contactos", "\u{1F4F2} Convidar meus contatos", "\u{1F4F2} \u0627\u062F\u0639\u064F \u062C\u0647\u0627\u062A \u0627\u062A\u0635\u0627\u0644\u064A", "\u{1F4F2} Alika wasiliani wangu"], ["Envoyez une invitation avec le lien de l'application par SMS, WhatsApp\u2026", "Send an invitation with the app link by SMS, WhatsApp\u2026", "Env\xEDa una invitaci\xF3n con el enlace de la app por SMS, WhatsApp\u2026", "Envie um convite com o link do app por SMS, WhatsApp\u2026", "\u0623\u0631\u0633\u0644 \u062F\u0639\u0648\u0629 \u0645\u0639 \u0631\u0627\u0628\u0637 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0628\u0631 SMS \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628\u2026", "Tuma mwaliko wenye kiungo cha programu kwa SMS, WhatsApp\u2026"], ["Votre premier message enverra aussi une invitation d'ami (3 messages maximum avant acceptation).", "Your first message will also send a friend invitation (3 messages max before acceptance).", "Tu primer mensaje enviar\xE1 tambi\xE9n una invitaci\xF3n de amistad (m\xE1x. 3 mensajes antes de aceptar).", "Sua primeira mensagem enviar\xE1 tamb\xE9m um convite de amizade (m\xE1x. 3 mensagens antes da aceita\xE7\xE3o).", "\u0633\u062A\u064F\u0631\u0633\u0644 \u0631\u0633\u0627\u0644\u062A\u0643 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0639\u0648\u0629 \u0635\u062F\u0627\u0642\u0629 \u0623\u064A\u0636\u064B\u0627 (3 \u0631\u0633\u0627\u0626\u0644 \u0643\u062D\u062F \u0623\u0642\u0635\u0649 \u0642\u0628\u0644 \u0627\u0644\u0642\u0628\u0648\u0644).", "Ujumbe wako wa kwanza utatuma pia mwaliko wa urafiki (ujumbe 3 tu kabla ya kukubaliwa)."], ["\u{1F44B} Cette personne vous invite.", "\u{1F44B} This person invited you.", "\u{1F44B} Esta persona te invita.", "\u{1F44B} Esta pessoa convidou voc\xEA.", "\u{1F44B} \u0647\u0630\u0627 \u0627\u0644\u0634\u062E\u0635 \u064A\u062F\u0639\u0648\u0643.", "\u{1F44B} Mtu huyu amekualika."], ["\u{1F7E2} En ligne", "\u{1F7E2} Online", "\u{1F7E2} En l\xEDnea", "\u{1F7E2} Online", "\u{1F7E2} \u0645\u062A\u0635\u0644", "\u{1F7E2} Yupo mtandaoni"], ["Hors ligne", "Offline", "Desconectado", "Offline", "\u063A\u064A\u0631 \u0645\u062A\u0635\u0644", "Hayupo mtandaoni"], ["Dites bonjour \u{1F44B}", "Say hello \u{1F44B}", "Saluda \u{1F44B}", "Diga ol\xE1 \u{1F44B}", "\u0642\u0644 \u0645\u0631\u062D\u0628\u064B\u0627 \u{1F44B}", "Sema habari \u{1F44B}"], ["\u{1F3A4} Message vocal", "\u{1F3A4} Voice message", "\u{1F3A4} Mensaje de voz", "\u{1F3A4} Mensagem de voz", "\u{1F3A4} \u0631\u0633\u0627\u0644\u0629 \u0635\u0648\u062A\u064A\u0629", "\u{1F3A4} Ujumbe wa sauti"], ["Vous :", "You:", "T\xFA:", "Voc\xEA:", "\u0623\u0646\u062A:", "Wewe:"], ["Souhaiter \u{1F389}", "Wish \u{1F389}", "Felicitar \u{1F389}", "Parabenizar \u{1F389}", "\u062A\u0647\u0646\u0626\u0629 \u{1F389}", "Tuma pongezi \u{1F389}"], ["Monde", "World", "Mundo", "Mundo", "\u0627\u0644\u0639\u0627\u0644\u0645", "Dunia"], ["Afrique", "Africa", "\xC1frica", "\xC1frica", "\u0623\u0641\u0631\u064A\u0642\u064A\u0627", "Afrika"], ["Europe", "Europe", "Europa", "Europa", "\u0623\u0648\u0631\u0648\u0628\u0627", "Ulaya"], ["Am\xE9riques", "Americas", "Am\xE9rica", "Am\xE9ricas", "\u0627\u0644\u0623\u0645\u0631\u064A\u0643\u062A\u0627\u0646", "Amerika"], ["Asie-Pacifique", "Asia-Pacific", "Asia-Pac\xEDfico", "\xC1sia-Pac\xEDfico", "\u0622\u0633\u064A\u0627 \u0648\u0627\u0644\u0645\u062D\u064A\u0637 \u0627\u0644\u0647\u0627\u062F\u0626", "Asia-Pasifiki"], ["Moyen-Orient", "Middle East", "Oriente Medio", "Oriente M\xE9dio", "\u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u0623\u0648\u0633\u0637", "Mashariki ya Kati"], ["Lire l'article", "Read article", "Leer art\xEDculo", "Ler artigo", "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0642\u0627\u0644", "Soma makala"], ["\u2197 Partager", "\u2197 Share", "\u2197 Compartir", "\u2197 Compartilhar", "\u2197 \u0645\u0634\u0627\u0631\u0643\u0629", "\u2197 Shiriki"], ["Chargement\u2026", "Loading\u2026", "Cargando\u2026", "Carregando\u2026", "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026", "Inapakia\u2026"]].forEach((r) => {
+  [["\ud83e\udd1d Suggestions d'amis", "\ud83e\udd1d Friend suggestions", "\ud83e\udd1d Sugerencias de amigos", "\ud83e\udd1d Sugest\u00f5es de amigos", "\ud83e\udd1d \u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a \u0627\u0644\u0623\u0635\u062f\u0642\u0627\u0621", "\ud83e\udd1d Mapendekezo ya marafiki"],["Suggestions", "Suggestions", "Sugerencias", "Sugest\u00f5es", "\u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a", "Mapendekezo"],["\ud83d\udc41 Profil", "\ud83d\udc41 Profile", "\ud83d\udc41 Perfil", "\ud83d\udc41 Perfil", "\ud83d\udc41 \u0627\u0644\u0645\u0644\u0641", "\ud83d\udc41 Wasifu"],["\ud83d\udccd M\u00eame ville", "\ud83d\udccd Same city", "\ud83d\udccd Misma ciudad", "\ud83d\udccd Mesma cidade", "\ud83d\udccd \u0646\u0641\u0633 \u0627\u0644\u0645\u062f\u064a\u0646\u0629", "\ud83d\udccd Mji mmoja"],["\ud83d\udccd M\u00eame province", "\ud83d\udccd Same province", "\ud83d\udccd Misma provincia", "\ud83d\udccd Mesma prov\u00edncia", "\ud83d\udccd \u0646\u0641\u0633 \u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629", "\ud83d\udccd Mkoa mmoja"],["\ud83d\udccd M\u00eame pays", "\ud83d\udccd Same country", "\ud83d\udccd Mismo pa\u00eds", "\ud83d\udccd Mesmo pa\u00eds", "\ud83d\udccd \u0646\u0641\u0633 \u0627\u0644\u0628\u0644\u062f", "\ud83d\udccd Nchi moja"],["Voir plus", "See more", "Ver m\u00e1s", "Ver mais", "\u0639\u0631\u0636 \u0627\u0644\u0645\u0632\u064a\u062f", "Ona zaidi"],["Aucune suggestion pour le moment.", "No suggestions for now.", "Sin sugerencias por ahora.", "Sem sugest\u00f5es por enquanto.", "\u0644\u0627 \u062a\u0648\u062c\u062f \u0627\u0642\u062a\u0631\u0627\u062d\u0627\u062a \u062d\u0627\u0644\u064a\u0627\u064b.", "Hakuna mapendekezo kwa sasa."],["\ud83d\udcda Historique", "\ud83d\udcda History", "\ud83d\udcda Historial", "\ud83d\udcda Hist\u00f3rico", "\ud83d\udcda \u0627\u0644\u0633\u062c\u0644", "\ud83d\udcda Historia"],["Publications", "Posts", "Publicaciones", "Publica\u00e7\u00f5es", "\u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0627\u062a", "Machapisho"],["Photos", "Photos", "Fotos", "Fotos", "\u0627\u0644\u0635\u0648\u0631", "Picha"],["Aucune publication.", "No posts.", "Sin publicaciones.", "Nenhuma publica\u00e7\u00e3o.", "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0646\u0634\u0648\u0631\u0627\u062a.", "Hakuna machapisho."],["Aucune photo.", "No photos.", "Sin fotos.", "Nenhuma foto.", "\u0644\u0627 \u062a\u0648\u062c\u062f \u0635\u0648\u0631.", "Hakuna picha."],["Aucune vid\u00e9o.", "No videos.", "Sin v\u00eddeos.", "Nenhum v\u00eddeo.", "\u0644\u0627 \u062a\u0648\u062c\u062f \u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a.", "Hakuna video."], ["Application d\u00e9velopp\u00e9e par les Jeunes Courageux HkIL", "Application developed by Les Jeunes Courageux HkIL", "Aplicaci\u00f3n desarrollada por Les Jeunes Courageux HkIL", "Aplicativo desenvolvido por Les Jeunes Courageux HkIL", "\u062a\u0637\u0628\u064a\u0642 \u0645\u0646 \u062a\u0637\u0648\u064a\u0631 Les Jeunes Courageux HkIL", "Programu iliyotengenezwa na Les Jeunes Courageux HkIL"],["Version", "Version", "Versi\u00f3n", "Vers\u00e3o", "\u0627\u0644\u0625\u0635\u062f\u0627\u0631", "Toleo"],["\ud83d\udcf1 Comptes sur ce t\u00e9l\u00e9phone", "\ud83d\udcf1 Accounts on this phone", "\ud83d\udcf1 Cuentas en este tel\u00e9fono", "\ud83d\udcf1 Contas neste telefone", "\ud83d\udcf1 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062a\u0641", "\ud83d\udcf1 Akaunti kwenye simu hii"],["Touchez un compte pour vous connecter sans mot de passe.", "Tap an account to log in without a password.", "Toca una cuenta para entrar sin contrase\u00f1a.", "Toque em uma conta para entrar sem senha.", "\u0627\u0644\u0645\u0633 \u062d\u0633\u0627\u0628\u0627\u064b \u0644\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u062f\u0648\u0646 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631.", "Gusa akaunti ili uingie bila nenosiri."],["\u2795 Utiliser un autre compte", "\u2795 Use another account", "\u2795 Usar otra cuenta", "\u2795 Usar outra conta", "\u2795 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u062d\u0633\u0627\u0628 \u0622\u062e\u0631", "\u2795 Tumia akaunti nyingine"],["Session expir\u00e9e : reconnectez-vous avec votre mot de passe.", "Session expired: log in again with your password.", "Sesi\u00f3n caducada: vuelve a iniciar sesi\u00f3n con tu contrase\u00f1a.", "Sess\u00e3o expirada: entre novamente com sua senha.", "\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u062c\u0644\u0633\u0629: \u0633\u062c\u0651\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0645\u062c\u062f\u062f\u0627\u064b \u0628\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631.", "Kipindi kimeisha: ingia tena kwa nenosiri lako."],["Retirer ce compte de ce t\u00e9l\u00e9phone ?", "Remove this account from this phone?", "\u00bfQuitar esta cuenta de este tel\u00e9fono?", "Remover esta conta deste telefone?", "\u0625\u0632\u0627\u0644\u0629 \u0647\u0630\u0627 \u0627\u0644\u062d\u0633\u0627\u0628 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0647\u0627\u062a\u0641\u061f", "Ondoa akaunti hii kwenye simu hii?"],["\u2705 Vid\u00e9o publi\u00e9e", "\u2705 Video published", "\u2705 V\u00eddeo publicado", "\u2705 V\u00eddeo publicado", "\u2705 \u062a\u0645 \u0646\u0634\u0631 \u0627\u0644\u0641\u064a\u062f\u064a\u0648", "\u2705 Video imechapishwa"],["Lecture de la vid\u00e9o\u2026", "Reading the video\u2026", "Leyendo el v\u00eddeo\u2026", "Lendo o v\u00eddeo\u2026", "\u062c\u0627\u0631\u064d \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0641\u064a\u062f\u064a\u0648\u2026", "Inasoma video\u2026"],["Envoi en cours\u2026 (patientez, cela peut prendre une minute)", "Uploading\u2026 (please wait, this can take a minute)", "Enviando\u2026 (espera, puede tardar un minuto)", "Enviando\u2026 (aguarde, pode levar um minuto)", "\u062c\u0627\u0631\u064d \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u2026 (\u0627\u0646\u062a\u0638\u0631\u060c \u0642\u062f \u064a\u0633\u062a\u063a\u0631\u0642 \u062f\u0642\u064a\u0642\u0629)", "Inatuma\u2026 (subiri, inaweza kuchukua dakika moja)"], ["Actualit\xE9s", "News", "Noticias", "Not\xEDcias", "\u0627\u0644\u0623\u062E\u0628\u0627\u0631", "Habari"], ["Fil", "Feed", "Inicio", "In\xEDcio", "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", "Mwanzo"], ["Vid\xE9os", "Videos", "V\xEDdeos", "V\xEDdeos", "\u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A", "Video"], ["Messages", "Messages", "Mensajes", "Mensagens", "\u0627\u0644\u0631\u0633\u0627\u0626\u0644", "Ujumbe"], ["Moi", "Me", "Yo", "Eu", "\u0623\u0646\u0627", "Mimi"], ["D\xE9connexion", "Log out", "Cerrar sesi\xF3n", "Sair", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062E\u0631\u0648\u062C", "Toka"], ["Connectez-vous au monde entier", "Connect with the whole world", "Con\xE9ctate con todo el mundo", "Conecte-se com o mundo inteiro", "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u0639\u0627\u0644\u0645 \u0628\u0623\u0633\u0631\u0647", "Ungana na dunia nzima"], ["Se connecter", "Log in", "Iniciar sesi\xF3n", "Entrar", "\u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u062F\u062E\u0648\u0644", "Ingia"], ["Cr\xE9er mon compte", "Create my account", "Crear mi cuenta", "Criar minha conta", "\u0625\u0646\u0634\u0627\u0621 \u062D\u0633\u0627\u0628\u064A", "Fungua akaunti yangu"], ["Pas de compte ? Cr\xE9er mon compte", "No account? Create one", "\xBFSin cuenta? Crea una", "Sem conta? Crie uma", "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u062D\u0633\u0627\u0628\u061F \u0623\u0646\u0634\u0626 \u062D\u0633\u0627\u0628\u064B\u0627", "Huna akaunti? Fungua moja"], ["J'ai d\xE9j\xE0 un compte", "I already have an account", "Ya tengo una cuenta", "J\xE1 tenho uma conta", "\u0644\u062F\u064A \u062D\u0633\u0627\u0628 \u0628\u0627\u0644\u0641\u0639\u0644", "Nina akaunti tayari"], ["Mot de passe oubli\xE9 ?", "Forgot password?", "\xBFOlvidaste tu contrase\xF1a?", "Esqueceu a senha?", "\u0646\u0633\u064A\u062A \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631\u061F", "Umesahau nenosiri?"], ["E-mail *", "Email *", "Correo electr\xF3nico *", "E-mail *", "\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A *", "Barua pepe *"], ["Mot de passe * (8 caract\xE8res min.)", "Password * (min. 8 characters)", "Contrase\xF1a * (m\xEDn. 8 caracteres)", "Senha * (m\xEDn. 8 caracteres)", "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 * (8 \u0623\u062D\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644)", "Nenosiri * (angalau herufi 8)"], ["Pr\xE9nom *", "First name *", "Nombre *", "Nome *", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0644 *", "Jina la kwanza *"], ["Nom *", "Last name *", "Apellido *", "Sobrenome *", "\u0627\u0633\u0645 \u0627\u0644\u0639\u0627\u0626\u0644\u0629 *", "Jina la ukoo *"], ["Post-nom", "Middle name", "Segundo apellido", "Nome do meio", "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0623\u0648\u0633\u0637", "Jina la kati"], ["Sexe", "Gender", "Sexo", "Sexo", "\u0627\u0644\u062C\u0646\u0633", "Jinsia"], ["Masculin", "Male", "Masculino", "Masculino", "\u0630\u0643\u0631", "Mwanaume"], ["F\xE9minin", "Female", "Femenino", "Feminino", "\u0623\u0646\u062B\u0649", "Mwanamke"], ["Autre", "Other", "Otro", "Outro", "\u0622\u062E\u0631", "Nyingine"], ["Naissance *", "Birth date *", "Nacimiento *", "Nascimento *", "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u064A\u0644\u0627\u062F *", "Kuzaliwa *"], ["Nationalit\xE9", "Nationality", "Nacionalidad", "Nacionalidade", "\u0627\u0644\u062C\u0646\u0633\u064A\u0629", "Utaifa"], ["Pays de r\xE9sidence *", "Country of residence *", "Pa\xEDs de residencia *", "Pa\xEDs de resid\xEAncia *", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629 *", "Nchi unayoishi *"], ["Province / r\xE9gion", "Province / region", "Provincia / regi\xF3n", "Prov\xEDncia / regi\xE3o", "\u0627\u0644\u0645\u0642\u0627\u0637\u0639\u0629 / \u0627\u0644\u0645\u0646\u0637\u0642\u0629", "Mkoa / kanda"], ["Ville *", "City *", "Ciudad *", "Cidade *", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629 *", "Mji *"], ["T\xE9l\xE9phone *", "Phone *", "Tel\xE9fono *", "Telefone *", "\u0627\u0644\u0647\u0627\u062A\u0641 *", "Simu *"], ["Adresse", "Address", "Direcci\xF3n", "Endere\xE7o", "\u0627\u0644\u0639\u0646\u0648\u0627\u0646", "Anwani"], ["\u{1F4F7} Photo de profil", "\u{1F4F7} Profile photo", "\u{1F4F7} Foto de perfil", "\u{1F4F7} Foto de perfil", "\u{1F4F7} \u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "\u{1F4F7} Picha ya wasifu"], ["Quoi de neuf ?", "What's new?", "\xBFQu\xE9 hay de nuevo?", "O que h\xE1 de novo?", "\u0645\u0627 \u0627\u0644\u062C\u062F\u064A\u062F\u061F", "Habari gani?"], ["Activit\xE9\u2026", "Activity\u2026", "Actividad\u2026", "Atividade\u2026", "\u0627\u0644\u0646\u0634\u0627\u0637\u2026", "Shughuli\u2026"], ["\u{1F60A} Heureux", "\u{1F60A} Happy", "\u{1F60A} Feliz", "\u{1F60A} Feliz", "\u{1F60A} \u0633\u0639\u064A\u062F", "\u{1F60A} Furaha"], ["\u{1F3B5} J'\xE9coute", "\u{1F3B5} Listening", "\u{1F3B5} Escuchando", "\u{1F3B5} Ouvindo", "\u{1F3B5} \u0623\u0633\u062A\u0645\u0639", "\u{1F3B5} Nasikiliza"], ["\u{1F37D}\uFE0F Je mange", "\u{1F37D}\uFE0F Eating", "\u{1F37D}\uFE0F Comiendo", "\u{1F37D}\uFE0F Comendo", "\u{1F37D}\uFE0F \u0622\u0643\u0644", "\u{1F37D}\uFE0F Nakula"], ["\u2708\uFE0F Je voyage", "\u2708\uFE0F Traveling", "\u2708\uFE0F Viajando", "\u2708\uFE0F Viajando", "\u2708\uFE0F \u0623\u0633\u0627\u0641\u0631", "\u2708\uFE0F Nasafiri"], ["\u{1F4DA} J'\xE9tudie", "\u{1F4DA} Studying", "\u{1F4DA} Estudiando", "\u{1F4DA} Estudando", "\u{1F4DA} \u0623\u062F\u0631\u0633", "\u{1F4DA} Nasoma"], ["\u{1F4BC} Je travaille", "\u{1F4BC} Working", "\u{1F4BC} Trabajando", "\u{1F4BC} Trabalhando", "\u{1F4BC} \u0623\u0639\u0645\u0644", "\u{1F4BC} Nafanya kazi"], ["Publier", "Post", "Publicar", "Publicar", "\u0646\u0634\u0631", "Chapisha"], ["\u{1F3A4} Vocal", "\u{1F3A4} Voice", "\u{1F3A4} Voz", "\u{1F3A4} Voz", "\u{1F3A4} \u0635\u0648\u062A", "\u{1F3A4} Sauti"], ["\u{1F3AC} Courtes vid\xE9os", "\u{1F3AC} Short videos", "\u{1F3AC} V\xEDdeos cortos", "\u{1F3AC} V\xEDdeos curtos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u0642\u0635\u064A\u0631\u0629", "\u{1F3AC} Video fupi"], ["L\xE9gende (facultatif)", "Caption (optional)", "Descripci\xF3n (opcional)", "Legenda (opcional)", "\u0648\u0635\u0641 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)", "Maelezo (hiari)"], ["\uFF0B Publier une vid\xE9o (60 s, 25 Mo max)", "\uFF0B Post a video (60 s, 25 MB max)", "\uFF0B Publicar un v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B Publicar um v\xEDdeo (60 s, 25 MB m\xE1x.)", "\uFF0B \u0627\u0646\u0634\u0631 \u0641\u064A\u062F\u064A\u0648 (60 \u062B\u0627\u0646\u064A\u0629\u060C 25 \u0645\u064A\u063A\u0627\u0628\u0627\u064A\u062A)", "\uFF0B Chapisha video (sekunde 60, MB 25)"], ["\u{1F4AC} Messages", "\u{1F4AC} Messages", "\u{1F4AC} Mensajes", "\u{1F4AC} Mensagens", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644", "\u{1F4AC} Ujumbe"], ["Rechercher un ami\u2026", "Search for a friend\u2026", "Buscar un amigo\u2026", "Procurar um amigo\u2026", "\u0627\u0628\u062D\u062B \u0639\u0646 \u0635\u062F\u064A\u0642\u2026", "Tafuta rafiki\u2026"], ["Message priv\xE9\u2026", "Private message\u2026", "Mensaje privado\u2026", "Mensagem privada\u2026", "\u0631\u0633\u0627\u0644\u0629 \u062E\u0627\u0635\u0629\u2026", "Ujumbe wa faragha\u2026"], ["Envoyer", "Send", "Enviar", "Enviar", "\u0625\u0631\u0633\u0627\u0644", "Tuma"], ["Rechercher par nom, ville ou pays\u2026", "Search by name, city or country\u2026", "Buscar por nombre, ciudad o pa\xEDs\u2026", "Pesquisar por nome, cidade ou pa\xEDs\u2026", "\u0627\u0628\u062D\u062B \u0628\u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0645\u062F\u064A\u0646\u0629 \u0623\u0648 \u0627\u0644\u0628\u0644\u062F\u2026", "Tafuta kwa jina, mji au nchi\u2026"], ["\u270F\uFE0F Modifier mon profil", "\u270F\uFE0F Edit my profile", "\u270F\uFE0F Editar mi perfil", "\u270F\uFE0F Editar meu perfil", "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0645\u0644\u0641\u064A", "\u270F\uFE0F Hariri wasifu wangu"], ["Photo de profil", "Profile photo", "Foto de perfil", "Foto de perfil", "\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062E\u0635\u064A", "Picha ya wasifu"], ["\xC0 propos de moi", "About me", "Sobre m\xED", "Sobre mim", "\u0646\u0628\u0630\u0629 \u0639\u0646\u064A", "Kunihusu"], ["Pays de r\xE9sidence", "Country of residence", "Pa\xEDs de residencia", "Pa\xEDs de resid\xEAncia", "\u0628\u0644\u062F \u0627\u0644\u0625\u0642\u0627\u0645\u0629", "Nchi ninayoishi"], ["Ville", "City", "Ciudad", "Cidade", "\u0627\u0644\u0645\u062F\u064A\u0646\u0629", "Mji"], ["Pays d'origine", "Country of origin", "Pa\xEDs de origen", "Pa\xEDs de origem", "\u0628\u0644\u062F \u0627\u0644\u0623\u0635\u0644", "Nchi ya asili"], ["Province d'origine", "Province of origin", "Provincia de origen", "Prov\xEDncia de origem", "\u0645\u0642\u0627\u0637\u0639\u0629 \u0627\u0644\u0623\u0635\u0644", "Mkoa wa asili"], ["Profession", "Occupation", "Profesi\xF3n", "Profiss\xE3o", "\u0627\u0644\u0645\u0647\u0646\u0629", "Taaluma"], ["Employeur", "Employer", "Empleador", "Empregador", "\u062C\u0647\u0629 \u0627\u0644\u0639\u0645\u0644", "Mwajiri"], ["\xC9tudes", "Education", "Estudios", "Estudos", "\u0627\u0644\u062F\u0631\u0627\u0633\u0629", "Masomo"], ["Situation", "Relationship", "Situaci\xF3n", "Situa\xE7\xE3o", "\u0627\u0644\u062D\u0627\u0644\u0629", "Hali"], ["C\xE9libataire", "Single", "Soltero/a", "Solteiro(a)", "\u0623\u0639\u0632\u0628", "Sijaoa"], ["En couple", "In a relationship", "En pareja", "Em um relacionamento", "\u0641\u064A \u0639\u0644\u0627\u0642\u0629", "Katika uhusiano"], ["Mari\xE9(e)", "Married", "Casado/a", "Casado(a)", "\u0645\u062A\u0632\u0648\u062C", "Nimeoa/Nimeolewa"], ["Divorc\xE9(e)", "Divorced", "Divorciado/a", "Divorciado(a)", "\u0645\u0637\u0644\u0642", "Nimeachana"], ["Veuf / veuve", "Widowed", "Viudo/a", "Vi\xFAvo(a)", "\u0623\u0631\u0645\u0644", "Mjane / mgane"], ["Langues", "Languages", "Idiomas", "Idiomas", "\u0627\u0644\u0644\u063A\u0627\u062A", "Lugha"], ["Centres d'int\xE9r\xEAt", "Interests", "Intereses", "Interesses", "\u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645\u0627\u062A", "Mapendeleo"], ["Site web", "Website", "Sitio web", "Site", "\u0645\u0648\u0642\u0639 \u0648\u064A\u0628", "Tovuti"], ["Enregistrer mon profil", "Save my profile", "Guardar mi perfil", "Salvar meu perfil", "\u062D\u0641\u0638 \u0645\u0644\u0641\u064A", "Hifadhi wasifu wangu"], ["\u{1F514} Notifications", "\u{1F514} Notifications", "\u{1F514} Notificaciones", "\u{1F514} Notifica\xE7\xF5es", "\u{1F514} \u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A", "\u{1F514} Arifa"], ["\u{1F514} Activer les notifications du t\xE9l\xE9phone", "\u{1F514} Enable phone notifications", "\u{1F514} Activar notificaciones del tel\xE9fono", "\u{1F514} Ativar notifica\xE7\xF5es do telefone", "\u{1F514} \u062A\u0641\u0639\u064A\u0644 \u0625\u0634\u0639\u0627\u0631\u0627\u062A \u0627\u0644\u0647\u0627\u062A\u0641", "\u{1F514} Washa arifa za simu"], ["\u{1F4AC} Messages priv\xE9s", "\u{1F4AC} Private messages", "\u{1F4AC} Mensajes privados", "\u{1F4AC} Mensagens privadas", "\u{1F4AC} \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u062E\u0627\u0635\u0629", "\u{1F4AC} Ujumbe wa faragha"], ["\u{1F465} Invitations d'amis", "\u{1F465} Friend invitations", "\u{1F465} Invitaciones de amistad", "\u{1F465} Convites de amizade", "\u{1F465} \u062F\u0639\u0648\u0627\u062A \u0627\u0644\u0635\u062F\u0627\u0642\u0629", "\u{1F465} Mialiko ya urafiki"], ["\u{1F49C} Commentaires et j'aime", "\u{1F49C} Comments and likes", "\u{1F49C} Comentarios y me gusta", "\u{1F49C} Coment\xE1rios e curtidas", "\u{1F49C} \u0627\u0644\u062A\u0639\u0644\u064A\u0642\u0627\u062A \u0648\u0627\u0644\u0625\u0639\u062C\u0627\u0628\u0627\u062A", "\u{1F49C} Maoni na vipendwa"], ["\u{1F382} Anniversaires", "\u{1F382} Birthdays", "\u{1F382} Cumplea\xF1os", "\u{1F382} Anivers\xE1rios", "\u{1F382} \u0623\u0639\u064A\u0627\u062F \u0627\u0644\u0645\u064A\u0644\u0627\u062F", "\u{1F382} Siku za kuzaliwa"], ["\u{1F3AC} Nouvelles vid\xE9os", "\u{1F3AC} New videos", "\u{1F3AC} Nuevos v\xEDdeos", "\u{1F3AC} Novos v\xEDdeos", "\u{1F3AC} \u0641\u064A\u062F\u064A\u0648\u0647\u0627\u062A \u062C\u062F\u064A\u062F\u0629", "\u{1F3AC} Video mpya"], ["\u{1F310} Langue", "\u{1F310} Language", "\u{1F310} Idioma", "\u{1F310} Idioma", "\u{1F310} \u0627\u0644\u0644\u063A\u0629", "\u{1F310} Lugha"], ["\u{1F465} Mes amis et invitations", "\u{1F465} My friends and invitations", "\u{1F465} Mis amigos e invitaciones", "\u{1F465} Meus amigos e convites", "\u{1F465} \u0623\u0635\u062F\u0642\u0627\u0626\u064A \u0648\u062F\u0639\u0648\u0627\u062A\u064A", "\u{1F465} Marafiki na mialiko yangu"], ["\u{1F465} Amis", "\u{1F465} Friends", "\u{1F465} Amigos", "\u{1F465} Amigos", "\u{1F465} \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "\u{1F465} Marafiki"], ["Amis", "Friends", "Amigos", "Amigos", "\u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621", "Marafiki"], ["Re\xE7ues", "Received", "Recibidas", "Recebidos", "\u0627\u0644\u0648\u0627\u0631\u062F\u0629", "Zilizopokelewa"], ["Envoy\xE9es", "Sent", "Enviadas", "Enviados", "\u0627\u0644\u0645\u0631\u0633\u0644\u0629", "Zilizotumwa"], ["D\xE9couvrir", "Discover", "Descubrir", "Descobrir", "\u0627\u0643\u062A\u0634\u0641", "Gundua"], ["Inviter", "Invite", "Invitar", "Convidar", "\u062F\u0639\u0648\u0629", "Alika"], ["Accepter", "Accept", "Aceptar", "Aceitar", "\u0642\u0628\u0648\u0644", "Kubali"], ["Refuser", "Decline", "Rechazar", "Recusar", "\u0631\u0641\u0636", "Kataa"], ["Retirer", "Remove", "Quitar", "Remover", "\u0625\u0632\u0627\u0644\u0629", "Ondoa"], ["R\xE9inviter", "Invite again", "Invitar de nuevo", "Convidar de novo", "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062F\u0639\u0648\u0629", "Alika tena"], ["\u{1F44B} Vous invite", "\u{1F44B} Invites you", "\u{1F44B} Te invita", "\u{1F44B} Convida voc\xEA", "\u{1F44B} \u064A\u062F\u0639\u0648\u0643", "\u{1F44B} Anakualika"], ["\u23F3 En attente de confirmation", "\u23F3 Awaiting confirmation", "\u23F3 Pendiente de confirmaci\xF3n", "\u23F3 Aguardando confirma\xE7\xE3o", "\u23F3 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Inasubiri uthibitisho"], ["\u23F3 Invitation en attente de confirmation", "\u23F3 Invitation awaiting confirmation", "\u23F3 Invitaci\xF3n pendiente de confirmaci\xF3n", "\u23F3 Convite aguardando confirma\xE7\xE3o", "\u23F3 \u0627\u0644\u062F\u0639\u0648\u0629 \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F", "\u23F3 Mwaliko unasubiri uthibitisho"], ["\u2705 Invitation accept\xE9e", "\u2705 Invitation accepted", "\u2705 Invitaci\xF3n aceptada", "\u2705 Convite aceito", "\u2705 \u062A\u0645 \u0642\u0628\u0648\u0644 \u0627\u0644\u062F\u0639\u0648\u0629", "\u2705 Mwaliko umekubaliwa"], ["\u274C Invitation refus\xE9e", "\u274C Invitation declined", "\u274C Invitaci\xF3n rechazada", "\u274C Convite recusado", "\u274C \u062A\u0645 \u0631\u0641\u0636 \u0627\u0644\u062F\u0639\u0648\u0629", "\u274C Mwaliko umekataliwa"], ["Aucun ami pour le moment. Invitez des membres dans \xAB D\xE9couvrir \xBB.", "No friends yet. Invite members in \u201CDiscover\u201D.", "A\xFAn no tienes amigos. Invita a miembros en \xABDescubrir\xBB.", "Ainda n\xE3o tem amigos. Convide membros em \xABDescobrir\xBB.", "\u0644\u0627 \u0623\u0635\u062F\u0642\u0627\u0621 \u0628\u0639\u062F. \u0627\u062F\u0639\u064F \u0623\u0639\u0636\u0627\u0621 \u0645\u0646 \xAB\u0627\u0643\u062A\u0634\u0641\xBB.", "Bado huna marafiki. Waalike wanachama kupitia \xABGundua\xBB."], ["Aucune invitation re\xE7ue.", "No invitations received.", "Ninguna invitaci\xF3n recibida.", "Nenhum convite recebido.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0648\u0627\u0631\u062F\u0629.", "Hakuna mialiko iliyopokelewa."], ["Aucune invitation envoy\xE9e.", "No invitations sent.", "Ninguna invitaci\xF3n enviada.", "Nenhum convite enviado.", "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A \u0645\u0631\u0633\u0644\u0629.", "Hakuna mialiko iliyotumwa."], ["Aucun membre \xE0 inviter pour le moment.", "No members to invite yet.", "No hay miembros para invitar por ahora.", "Nenhum membro para convidar por enquanto.", "\u0644\u0627 \u064A\u0648\u062C\u062F \u0623\u0639\u0636\u0627\u0621 \u0644\u062F\u0639\u0648\u062A\u0647\u0645 \u062D\u0627\u0644\u064A\u064B\u0627.", "Hakuna wanachama wa kualika kwa sasa."], ["\u{1F4F2} Inviter mes contacts", "\u{1F4F2} Invite my contacts", "\u{1F4F2} Invitar a mis contactos", "\u{1F4F2} Convidar meus contatos", "\u{1F4F2} \u0627\u062F\u0639\u064F \u062C\u0647\u0627\u062A \u0627\u062A\u0635\u0627\u0644\u064A", "\u{1F4F2} Alika wasiliani wangu"], ["Envoyez une invitation avec le lien de l'application par SMS, WhatsApp\u2026", "Send an invitation with the app link by SMS, WhatsApp\u2026", "Env\xEDa una invitaci\xF3n con el enlace de la app por SMS, WhatsApp\u2026", "Envie um convite com o link do app por SMS, WhatsApp\u2026", "\u0623\u0631\u0633\u0644 \u062F\u0639\u0648\u0629 \u0645\u0639 \u0631\u0627\u0628\u0637 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0639\u0628\u0631 SMS \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628\u2026", "Tuma mwaliko wenye kiungo cha programu kwa SMS, WhatsApp\u2026"], ["Votre premier message enverra aussi une invitation d'ami (3 messages maximum avant acceptation).", "Your first message will also send a friend invitation (3 messages max before acceptance).", "Tu primer mensaje enviar\xE1 tambi\xE9n una invitaci\xF3n de amistad (m\xE1x. 3 mensajes antes de aceptar).", "Sua primeira mensagem enviar\xE1 tamb\xE9m um convite de amizade (m\xE1x. 3 mensagens antes da aceita\xE7\xE3o).", "\u0633\u062A\u064F\u0631\u0633\u0644 \u0631\u0633\u0627\u0644\u062A\u0643 \u0627\u0644\u0623\u0648\u0644\u0649 \u062F\u0639\u0648\u0629 \u0635\u062F\u0627\u0642\u0629 \u0623\u064A\u0636\u064B\u0627 (3 \u0631\u0633\u0627\u0626\u0644 \u0643\u062D\u062F \u0623\u0642\u0635\u0649 \u0642\u0628\u0644 \u0627\u0644\u0642\u0628\u0648\u0644).", "Ujumbe wako wa kwanza utatuma pia mwaliko wa urafiki (ujumbe 3 tu kabla ya kukubaliwa)."], ["\u{1F44B} Cette personne vous invite.", "\u{1F44B} This person invited you.", "\u{1F44B} Esta persona te invita.", "\u{1F44B} Esta pessoa convidou voc\xEA.", "\u{1F44B} \u0647\u0630\u0627 \u0627\u0644\u0634\u062E\u0635 \u064A\u062F\u0639\u0648\u0643.", "\u{1F44B} Mtu huyu amekualika."], ["\u{1F7E2} En ligne", "\u{1F7E2} Online", "\u{1F7E2} En l\xEDnea", "\u{1F7E2} Online", "\u{1F7E2} \u0645\u062A\u0635\u0644", "\u{1F7E2} Yupo mtandaoni"], ["Hors ligne", "Offline", "Desconectado", "Offline", "\u063A\u064A\u0631 \u0645\u062A\u0635\u0644", "Hayupo mtandaoni"], ["Dites bonjour \u{1F44B}", "Say hello \u{1F44B}", "Saluda \u{1F44B}", "Diga ol\xE1 \u{1F44B}", "\u0642\u0644 \u0645\u0631\u062D\u0628\u064B\u0627 \u{1F44B}", "Sema habari \u{1F44B}"], ["\u{1F3A4} Message vocal", "\u{1F3A4} Voice message", "\u{1F3A4} Mensaje de voz", "\u{1F3A4} Mensagem de voz", "\u{1F3A4} \u0631\u0633\u0627\u0644\u0629 \u0635\u0648\u062A\u064A\u0629", "\u{1F3A4} Ujumbe wa sauti"], ["Vous :", "You:", "T\xFA:", "Voc\xEA:", "\u0623\u0646\u062A:", "Wewe:"], ["Souhaiter \u{1F389}", "Wish \u{1F389}", "Felicitar \u{1F389}", "Parabenizar \u{1F389}", "\u062A\u0647\u0646\u0626\u0629 \u{1F389}", "Tuma pongezi \u{1F389}"], ["Monde", "World", "Mundo", "Mundo", "\u0627\u0644\u0639\u0627\u0644\u0645", "Dunia"], ["Afrique", "Africa", "\xC1frica", "\xC1frica", "\u0623\u0641\u0631\u064A\u0642\u064A\u0627", "Afrika"], ["Europe", "Europe", "Europa", "Europa", "\u0623\u0648\u0631\u0648\u0628\u0627", "Ulaya"], ["Am\xE9riques", "Americas", "Am\xE9rica", "Am\xE9ricas", "\u0627\u0644\u0623\u0645\u0631\u064A\u0643\u062A\u0627\u0646", "Amerika"], ["Asie-Pacifique", "Asia-Pacific", "Asia-Pac\xEDfico", "\xC1sia-Pac\xEDfico", "\u0622\u0633\u064A\u0627 \u0648\u0627\u0644\u0645\u062D\u064A\u0637 \u0627\u0644\u0647\u0627\u062F\u0626", "Asia-Pasifiki"], ["Moyen-Orient", "Middle East", "Oriente Medio", "Oriente M\xE9dio", "\u0627\u0644\u0634\u0631\u0642 \u0627\u0644\u0623\u0648\u0633\u0637", "Mashariki ya Kati"], ["Lire l'article", "Read article", "Leer art\xEDculo", "Ler artigo", "\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0642\u0627\u0644", "Soma makala"], ["\u2197 Partager", "\u2197 Share", "\u2197 Compartir", "\u2197 Compartilhar", "\u2197 \u0645\u0634\u0627\u0631\u0643\u0629", "\u2197 Shiriki"], ["Chargement\u2026", "Loading\u2026", "Cargando\u2026", "Carregando\u2026", "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026", "Inapakia\u2026"]].forEach((r) => {
     for (let i = 1; i < 6; i++) (DICT[LANGS[i]] = DICT[LANGS[i]] || {})[r[0]] = r[i];
   });
   [["Actualités indisponibles.","News unavailable.","Noticias no disponibles.","Notícias indisponíveis.","الأخبار غير متاحة.","Habari hazipatikani."],["Aucune publication. Soyez le premier !","No posts yet. Be the first!","Aún no hay publicaciones. ¡Sé el primero!","Nenhuma publicação ainda. Seja o primeiro!","لا منشورات بعد. كن الأول!","Hakuna machapisho bado. Kuwa wa kwanza!"],["Aucune vidéo pour le moment.","No videos yet.","Aún no hay vídeos.","Nenhum vídeo ainda.","لا فيديوهات بعد.","Hakuna video bado."],["Réseaux : Facebook","Networks: Facebook","Redes: Facebook","Redes: Facebook","الشبكات: فيسبوك","Mitandao: Facebook"],["WhatsApp (numéro avec indicatif)","WhatsApp (number with country code)","WhatsApp (número con prefijo)","WhatsApp (número com código do país)","واتساب (الرقم مع رمز الدولة)","WhatsApp (namba na msimbo wa nchi)"],["Français, Lingala…","French, Lingala…","Francés, Lingala…","Francês, Lingala…","الفرنسية، اللينغالا…","Kifaransa, Kilingala…"],["Musique, football…","Music, football…","Música, fútbol…","Música, futebol…","الموسيقى، كرة القدم…","Muziki, mpira…"],["lien ou nom d'utilisateur","link or username","enlace o nombre de usuario","link ou nome de usuário","رابط أو اسم مستخدم","kiungo au jina la mtumiaji"]].forEach((r) => {
@@ -108,9 +109,9 @@ window.__main = function() {
     };
     i.src = URL.createObjectURL(f);
   });
-  const up = async (b, file, ext) => {
+  const up = async (b, file, ext, ct) => {
     const p = `${me.id}/${Date.now()}.${ext}`;
-    const { error } = await sb.storage.from(b).upload(p, file);
+    const { error } = await sb.storage.from(b).upload(p, file, { contentType: ct || file.type || undefined });
     if (error) throw error;
     return sb.storage.from(b).getPublicUrl(p).data.publicUrl;
   };
@@ -234,11 +235,86 @@ window.__main = function() {
     }
     start();
   };
+  const ACC_KEY = "hx_accounts";
+  const accs = () => {
+    try {
+      return JSON.parse(localStorage.getItem(ACC_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  };
+  const putAccs = (a) => {
+    try {
+      localStorage.setItem(ACC_KEY, JSON.stringify(a));
+    } catch (e) {
+    }
+  };
+  function keepAcc(session, extra) {
+    if (!session || !session.user) return;
+    const a = accs();
+    let x = a.find((y) => y.id == session.user.id);
+    if (!x) {
+      x = { id: session.user.id };
+      a.push(x);
+    }
+    x.email = session.user.email || x.email;
+    x.at = session.access_token;
+    x.rt = session.refresh_token;
+    if (extra) Object.assign(x, extra);
+    putAccs(a);
+  }
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (session && (ev == "SIGNED_IN" || ev == "TOKEN_REFRESHED")) keepAcc(session);
+  });
+  function drawAccs() {
+    const a = accs(), box = $("#accs");
+    if (!a.length) {
+      box.innerHTML = "";
+      $("#af").hidden = false;
+      return;
+    }
+    box.innerHTML = '<h3 style="text-align:center;margin:8px 0">\u{1F4F1} Comptes sur ce t\xE9l\xE9phone</h3><p class="t" style="text-align:center">Touchez un compte pour vous connecter sans mot de passe.</p>' + a.map((x) => `<div class="r sp acc" data-id="${x.id}">${av(x.avatar, "")}<span style="flex:1;min-width:0"><b>${esc(x.name || x.email || "")}</b><br><span class="t">${esc(x.email || "")}</span></span><button class="g" data-del="${x.id}">\u2715</button></div>`).join("") + '<p style="text-align:center"><button class="g" id="accN">\u2795 Utiliser un autre compte</button></p>';
+    $("#af").hidden = true;
+    box.querySelectorAll(".acc").forEach((e) => e.onclick = () => switchTo(e.dataset.id));
+    box.querySelectorAll("[data-del]").forEach((e) => e.onclick = (ev) => {
+      ev.stopPropagation();
+      if (confirm(T("Retirer ce compte de ce t\xE9l\xE9phone ?"))) {
+        putAccs(accs().filter((y) => y.id != e.dataset.del));
+        drawAccs();
+      }
+    });
+    $("#accN").onclick = () => {
+      $("#af").hidden = false;
+      $("#accN").parentNode.hidden = true;
+    };
+  }
+  async function switchTo(id) {
+    const x = accs().find((y) => y.id == id);
+    if (!x) return;
+    const { error } = await sb.auth.setSession({ access_token: x.at, refresh_token: x.rt });
+    if (error) {
+      alert(T("Session expir\xE9e : reconnectez-vous avec votre mot de passe."));
+      $("#af").hidden = false;
+      $("#em").value = x.email || "";
+      return;
+    }
+    start();
+  }
+  $$(".ver").forEach((e) => e.innerHTML = "<div>Application d\xE9velopp\xE9e par les Jeunes Courageux HkIL</div><div><span>Version</span> " + APP_VERSION + "</div>");
   $("#out").onclick = async () => {
-    await sb.auth.signOut();
+    try {
+      const { data } = await sb.auth.getSession();
+      keepAcc(data.session, { name: P.name, avatar: P.avatar });
+    } catch (e) {
+    }
+    try {
+      sb.auth.stopAutoRefresh();
+    } catch (e) {
+    }
+    Object.keys(localStorage).filter((k) => /^sb-.*auth-token/.test(k)).forEach((k) => localStorage.removeItem(k));
     location.reload();
   };
-  const VIEWS = ["news", "feed", "vid", "dm", "me", "fr"];
+  const VIEWS = ["news", "feed", "vid", "dm", "me", "fr", "sg"];
   function go(v) {
     $$("nav button").forEach((x) => x.classList.toggle("on", x.dataset.v == v));
     VIEWS.forEach((x) => $("#v-" + x).hidden = x != v);
@@ -251,6 +327,7 @@ window.__main = function() {
     }
     if (v == "me") drawMe();
     if (v == "fr") friends();
+    if (v == "sg") drawSg();
     if (v == "vid") loadVideos();
     if (v == "feed") loadPosts();
   }
@@ -266,14 +343,17 @@ window.__main = function() {
     }
     $("#boot").hidden = true;
     if (!session) {
+      drawAccs();
       $("#auth").hidden = false;
       return;
     }
     me = session.user;
+    keepAcc(session);
     $("#auth").hidden = true;
     $("#app").hidden = false;
     let { data: p } = await sb.from("profiles").select("*").eq("id", me.id).single();
     P = p || {};
+    keepAcc(session, { name: P.name, avatar: P.avatar });
     const a = localStorage.getItem("hx_av");
     if (a && p) {
       try {
@@ -292,7 +372,20 @@ window.__main = function() {
     refreshBadge();
     loadCfg();
     birthdays();
-    loadPosts();
+    loadPosts(true);
+    if (!window.__poll) {
+      window.__poll = setInterval(() => {
+        if (document.hidden || !me) return;
+        if (!$("#v-feed").hidden) loadPosts();
+        if (!$("#v-vid").hidden) loadVideos();
+      }, 7e3);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && me) {
+          loadPosts();
+          if (!$("#v-vid").hidden) loadVideos();
+        }
+      });
+    }
     sb.channel("hx").on("postgres_changes", { event: "*", schema: "public", table: "posts" }, (m) => {
       if (m.eventType == "INSERT" && m.new.video && m.new.user_id != me.id) note("vid", "\u{1F3AC} Nouvelle vid\xE9o");
       loadPosts();
@@ -400,21 +493,25 @@ window.__main = function() {
     if (!body && !img && !aud) return;
     $("#pub").disabled = true;
     try {
-      await sb.from("posts").insert({ body, activity: $("#act").value || null, image: img ? await up("media", img, "jpg") : null, audio: aud ? await up("media", aud, "webm") : null });
+      const r = await sb.from("posts").insert({ body, activity: $("#act").value || null, image: img ? await up("media", img, "jpg", "image/jpeg") : null, audio: aud ? await up("media", aud, "webm", "audio/webm") : null });
+      if (r.error) throw r.error;
       $("#tx").value = "";
       img = aud = null;
       $("#pv").textContent = "";
       $("#mic").textContent = "\u{1F3A4} Vocal";
+      await loadPosts(true);
     } catch (e) {
-      alert("\xC9chec : " + e.message);
+      alert("\xC9chec : " + (e.message || e));
     }
     $("#pub").disabled = false;
   };
   const SEL = "*,profiles(name,avatar),likes(user_id),comments(count)";
   function card(p) {
     var _a;
+    p.likes = p.likes || [];
+    p.comments = p.comments || [];
     const L = p.likes.some((l) => l.user_id == me.id), pr = p.profiles || {};
-    return `<div class="c"><div>${av(pr.avatar, p.user_id)}<b>${esc(pr.name)}</b> <span class="t">${new Date(p.created_at).toLocaleString(LANG)}</span></div>${p.activity ? `<div class="t" style="margin-top:4px">${esc(p.activity)}</div>` : ""}${p.body ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(p.body)}</div>` : ""}${p.image ? `<img class="p" loading="lazy" src="${esc(p.image)}">` : ""}${p.video ? `<video class="p" src="${esc(p.video)}" controls playsinline loop muted preload="metadata"></video>` : ""}${p.audio ? `<audio controls src="${esc(p.audio)}" style="width:100%;margin-top:8px"></audio>` : ""}<div class="r"><div id="c${p.id}" style="width:100%"></div><button class="g" data-l="${p.id}" data-on="${L}">${L ? "\u{1F49C}" : "\u{1F90D}"} ${p.likes.length}</button><button class="g" data-c="${p.id}">\u{1F4AC} ${((_a = p.comments[0]) == null ? void 0 : _a.count) || 0}</button><button class="g" data-r="${p.id}">\u{1F6A9}</button>${p.user_id == me.id ? `<button class="g" data-d="${p.id}">\u{1F5D1}\uFE0F</button>` : ""}</div></div>`;
+    return `<div class="c"><div>${av(pr.avatar, p.user_id)}<b data-u="${p.user_id}" style="cursor:pointer">${esc(pr.name)}</b> <span class="t">${new Date(p.created_at).toLocaleString(LANG)}</span></div>${p.activity ? `<div class="t" style="margin-top:4px">${esc(p.activity)}</div>` : ""}${p.body ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(p.body)}</div>` : ""}${p.image ? `<img class="p" loading="lazy" src="${esc(p.image)}">` : ""}${p.video ? `<video class="p" src="${esc(p.video)}#t=0.1" controls playsinline loop muted preload="metadata"></video>` : ""}${p.audio ? `<audio controls src="${esc(p.audio)}" style="width:100%;margin-top:8px"></audio>` : ""}<div class="r"><div id="c${p.id}" style="width:100%"></div><button class="g" data-l="${p.id}" data-on="${L}">${L ? "\u{1F49C}" : "\u{1F90D}"} ${p.likes.length}</button><button class="g" data-c="${p.id}">\u{1F4AC} ${((_a = p.comments[0]) == null ? void 0 : _a.count) || 0}</button><button class="g" data-r="${p.id}">\u{1F6A9}</button>${p.user_id == me.id ? `<button class="g" data-d="${p.id}">\u{1F5D1}\uFE0F</button>` : ""}</div></div>`;
   }
   function wire(box, reload) {
     box.querySelectorAll("[data-l]").forEach((b) => b.onclick = async () => {
@@ -451,20 +548,31 @@ window.__main = function() {
       };
     });
   }
-  async function loadPosts() {
-    const { data } = await sb.from("posts").select(SEL).order("created_at", { ascending: false }).limit(40);
-    (data || []).forEach((p) => {
+  let POSTSIG = "", VIDSIG = "";
+  const sigOf = (rows) => rows.map((p) => p.id + ":" + (p.likes || []).length + ":" + (p.comments && p.comments[0] && p.comments[0].count || 0)).join("|");
+  async function loadPosts(force) {
+    const { data, error } = await sb.from("posts").select(SEL).order("created_at", { ascending: false }).limit(40);
+    if (error) return;
+    const rows = data || [];
+    rows.forEach((p) => {
       if (p.user_id == me.id) mine.add(p.id);
     });
-    $("#posts").innerHTML = (data || []).map(card).join("") || '<p class="t" style="text-align:center">Aucune publication. Soyez le premier !</p>';
+    const sg = sigOf(rows);
+    if (force !== true && sg === POSTSIG && $("#posts").innerHTML) return;
+    POSTSIG = sg;
+    $("#posts").innerHTML = rows.map(card).join("") || '<p class="t" style="text-align:center">Aucune publication. Soyez le premier !</p>';
     wire($("#posts"), loadPosts);
   }
   let io = null;
-  async function loadVideos() {
-    const { data } = await sb.from("posts").select(SEL).not("video", "is", null).order("created_at", { ascending: false }).limit(30);
+  async function loadVideos(force) {
+    const { data, error } = await sb.from("posts").select(SEL).not("video", "is", null).order("created_at", { ascending: false }).limit(30);
+    if (error) return;
     (data || []).forEach((p) => {
       if (p.user_id == me.id) mine.add(p.id);
     });
+    const sg = sigOf(data || []);
+    if (force !== true && sg === VIDSIG && $("#vids").innerHTML) return;
+    VIDSIG = sg;
     $("#vids").innerHTML = (data || []).map(card).join("") || '<p class="t" style="text-align:center">Aucune vid\xE9o pour le moment.</p>';
     wire($("#vids"), loadVideos);
     if (io) io.disconnect();
@@ -480,25 +588,43 @@ window.__main = function() {
     const f = e.target.files[0];
     e.target.value = "";
     if (!f) return;
-    if (f.size > 25 * 1048576) return alert("Vid\xE9o trop lourde (25 Mo maximum).");
+    const st = (t) => $("#vst").textContent = t;
+    if (f.size > 50 * 1048576) return alert("Vid\xE9o trop lourde (50 Mo maximum). Choisissez une vid\xE9o plus courte.");
+    st("Lecture de la vid\xE9o\u2026");
     const d = await new Promise((r) => {
+      let done = 0;
+      const fin = (x) => {
+        if (!done) {
+          done = 1;
+          r(x);
+        }
+      };
       const v = document.createElement("video");
       v.preload = "metadata";
-      v.onloadedmetadata = () => r(v.duration);
-      v.onerror = () => r(0);
+      v.onloadedmetadata = () => fin(v.duration);
+      v.onerror = () => fin(0);
+      setTimeout(() => fin(0), 4e3);
       v.src = URL.createObjectURL(f);
     });
-    if (d > 61) return alert("Vid\xE9o trop longue (60 secondes maximum).");
-    $("#vst").textContent = "Envoi en cours\u2026";
-    try {
-      const u = await up("media", f, (f.name.split(".").pop() || "mp4").toLowerCase());
-      await sb.from("posts").insert({ body: $("#vc").value.trim(), video: u, activity: "\u{1F3AC} Vid\xE9o" });
-      $("#vc").value = "";
-      loadVideos();
-    } catch (x) {
-      alert("\xC9chec : " + x.message);
+    if (d > 61) {
+      st("");
+      return alert("Vid\xE9o trop longue (60 secondes maximum).");
     }
-    $("#vst").textContent = "";
+    st("Envoi en cours\u2026 (patientez, cela peut prendre une minute)");
+    try {
+      const ext = ((f.name.split(".").pop() || "mp4").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp4"), MT = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", "3gp": "video/3gpp", mkv: "video/x-matroska" };
+      const u = await up("media", f, ext, f.type || MT[ext] || "video/mp4");
+      const r = await sb.from("posts").insert({ body: $("#vc").value.trim(), video: u, activity: "\u{1F3AC} Vid\xE9o" });
+      if (r.error) throw r.error;
+      $("#vc").value = "";
+      st("\u2705 Vid\xE9o publi\xE9e");
+      setTimeout(() => st(""), 3e3);
+      await loadVideos(true);
+      loadPosts(true);
+    } catch (x) {
+      st("");
+      alert("\xC9chec de l'envoi : " + (x.message || x));
+    }
   };
   async function loadFriends() {
     const { data: f } = await sb.from("friends").select("*");
@@ -825,6 +951,8 @@ window.__main = function() {
     const pf = $("#pf");
     pf.hidden = false;
     pf.innerHTML = `<div class="c"><button class="g" id="pfx">\u2190 Retour</button>${pHTML(p)}<p class="t">${count || 0} publication(s)</p><div class="r">${act}<button id="pfm">\u{1F4AC} \xC9crire</button></div></div>`;
+    pf.querySelector(".c").insertAdjacentHTML("beforeend", '<div id="pfh"></div>');
+    loadHist(id, $("#pfh"));
     $("#pfx").onclick = () => pf.hidden = true;
     $("#pfm").onclick = () => {
       pf.hidden = true;
@@ -843,8 +971,75 @@ window.__main = function() {
       openProfile(id);
     };
   }
+
+  let SGN = 20, sgT, HT = {};
+  function zoom(src) {
+    const d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:60;background:#000e;display:flex;align-items:center;justify-content:center";
+    d.innerHTML = '<img src="' + esc(src) + '" style="max-width:100%;max-height:100%">';
+    d.onclick = () => d.remove();
+    document.body.appendChild(d);
+  }
+  async function loadHist(id, box) {
+    box.innerHTML = '<h3 style="margin:14px 0 8px">\ud83d\udcda Historique</h3><p class="t">\u2026</p>';
+    const { data } = await sb.from("posts").select("*").eq("user_id", id).order("created_at", { ascending: false }).limit(80);
+    const L = data || [], I = L.filter((p) => p.image), V = L.filter((p) => p.video), tab = HT[id] || "all";
+    const dt = (p) => new Date(p.created_at).toLocaleString();
+    let h = '<h3 style="margin:14px 0 8px">' + T("\ud83d\udcda Historique") + '</h3><div class="chips" style="padding:0 0 8px">' + [["all", "Publications", L.length], ["img", "Photos", I.length], ["vid", "Vid\u00e9os", V.length]].map(([c, l, n]) => `<button class="${c == tab ? "on" : ""}" data-h="${c}">${T(l)} (${n})</button>`).join("") + "</div>";
+    if (tab == "all") h += L.map((p) => `<div class="hc"><div class="t">${dt(p)}${p.activity ? " \u00b7 " + esc(p.activity) : ""}</div>${p.body ? `<div style="white-space:pre-wrap;margin-top:4px">${esc(p.body)}</div>` : ""}${p.image ? `<img class="p" loading="lazy" data-z="${esc(p.image)}" src="${esc(p.image)}">` : ""}${p.video ? `<video class="p" src="${esc(p.video)}#t=0.1" controls playsinline preload="metadata"></video>` : ""}${p.audio ? `<audio controls src="${esc(p.audio)}" style="width:100%;margin-top:6px"></audio>` : ""}</div>`).join("") || `<p class="t">${T("Aucune publication.")}</p>`;
+    else if (tab == "img") h += I.length ? `<div class="gr">${I.map((p) => `<img loading="lazy" data-z="${esc(p.image)}" src="${esc(p.image)}">`).join("")}</div>` : `<p class="t">${T("Aucune photo.")}</p>`;
+    else h += V.map((p) => `<div class="hc"><div class="t">${dt(p)}</div>${p.body ? `<div>${esc(p.body)}</div>` : ""}<video class="p" src="${esc(p.video)}#t=0.1" controls playsinline preload="metadata"></video></div>`).join("") || `<p class="t">${T("Aucune vid\u00e9o.")}</p>`;
+    box.innerHTML = h;
+    box.querySelectorAll("[data-h]").forEach((b) => b.onclick = () => {
+      HT[id] = b.dataset.h;
+      loadHist(id, box);
+    });
+    box.querySelectorAll("[data-z]").forEach((i) => i.onclick = () => zoom(i.dataset.z));
+  }
+  async function drawSg(keep) {
+    if (!keep) SGN = 20;
+    await loadFriends();
+    const q = ($("#sgq").value || "").trim().toLowerCase();
+    const { data: u } = await sb.from("profiles").select("*").neq("id", me.id).limit(300);
+    const A = (u || []).slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+    A.forEach((p) => PROF[p.id] = PROF[p.id] || p);
+    const lc = (x) => String(x || "").toLowerCase();
+    const sc = (p) => (p.city && lc(p.city) == lc(P.city) ? 3 : 0) + (p.province && p.province == P.province ? 2 : 0) + (p.country && p.country == P.country ? 1 : 0);
+    const L = A.filter((p) => {
+      const r = rel(p.id);
+      return (!r || r.status == "pending") && (!q || lc([p.name, p.country, p.city].join(" ")).includes(q));
+    }).map((p, i) => [p, sc(p), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+    const B = $("#sgl");
+    B.innerHTML = L.slice(0, SGN).map((p) => {
+      const r = rel(p.id), c = sc(p), why = c >= 3 ? "\ud83d\udccd M\u00eame ville" : c >= 2 ? "\ud83d\udccd M\u00eame province" : c >= 1 ? "\ud83d\udccd M\u00eame pays" : "", loc = [p.city, p.country].filter(Boolean).join(", ");
+      const act = !r ? `<button data-a="${p.id}">Inviter</button>` : r.a == me.id ? '<span class="t">\u23f3 En attente de confirmation</span>' : `<button data-k="${p.id}">Accepter</button><button class="g" data-x="${p.id}">Refuser</button>`;
+      return `<div class="r sp" style="align-items:flex-start">${av(p.avatar, p.id)}<span style="flex:1;min-width:0"><b>${esc(p.name)}</b><br><span class="t">${esc(loc)}</span>${why ? `<br><span class="tag">${why}</span>` : ""}</span><span style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${act}<button class="g" data-u="${p.id}">\ud83d\udc41 Profil</button></span></div>`;
+    }).join("") || '<p class="t">Aucune suggestion pour le moment.</p>';
+    if (L.length > SGN) B.insertAdjacentHTML("beforeend", '<div class="r" style="justify-content:center"><button class="g" id="sgm">Voir plus</button></div>');
+    B.querySelectorAll("[data-a]").forEach((e) => e.onclick = async () => {
+      if (await invite(e.dataset.a)) drawSg(true);
+    });
+    B.querySelectorAll("[data-k]").forEach((e) => e.onclick = async () => {
+      await respond(e.dataset.k, "accepted");
+      drawSg(true);
+    });
+    B.querySelectorAll("[data-x]").forEach((e) => e.onclick = async () => {
+      await respond(e.dataset.x, "refused");
+      drawSg(true);
+    });
+    B.querySelectorAll("[data-u]").forEach((e) => e.onclick = () => openProfile(e.dataset.u));
+    if ($("#sgm")) $("#sgm").onclick = () => {
+      SGN += 20;
+      drawSg(true);
+    };
+  }
+  $("#sgq").oninput = () => {
+    clearTimeout(sgT);
+    sgT = setTimeout(() => drawSg(), 300);
+  };
   function drawMe() {
     $("#myp").innerHTML = pHTML(P);
+    loadHist(me.id, $("#myh"));
     const x = P.extra || {}, l = P.links || {}, s = (i, v) => {
       $("#" + i).value = v || "";
     };
